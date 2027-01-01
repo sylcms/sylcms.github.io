@@ -1,0 +1,11 @@
+{
+  "site_name": "SYL CMS",
+  "description": "GitHub-native CMS. Deploy anywhere in one click.",
+  "lang": "tr",
+  "theme": "dark",
+  "footer_credit": true,
+  "version": "1.0.0",
+  "author": "Mustafa Soylu",
+  "author_url": "https://github.com/mustafa-soylu-full-stack-developer",
+  "built_with": "SYL Ecosystem"
+}
