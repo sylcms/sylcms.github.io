@@ -125,6 +125,7 @@ nav{position:sticky;top:0;z-index:300;background:rgba(5,5,5,.95);backdrop-filter
       <option value="en">🇬🇧 EN</option>
       <option value="ar">🇸🇦 AR</option>
       <option value="de">🇩🇪 DE</option>
+      <option value="de">🇩🇪 DE</option>
       <option value="fr">🇫🇷 FR</option>
     </select>
     <a class="btn-gh" href="https://github.com/sylcms" target="_blank" rel="noopener">GitHub ★</a>
@@ -225,89 +226,79 @@ nav{position:sticky;top:0;z-index:300;background:rgba(5,5,5,.95);backdrop-filter
 
 var SYL_I18N = {
   tr: {
-    nav_home: "Ana Sayfa", nav_install: "Kurulum", nav_demo: "Demo",
-    nav_api: "API", nav_admin: "Admin",
-    hero_tag: "GitHub Tabanlı CMS",
-    hero_title: "Tek Tıkla GitHub'ta Canlı Site",
-    hero_sub: "GitHub repo'nuz = veri tabanınız. Markdown ile içerik, JSON ile ayarlar. Vercel, Netlify veya GitHub Pages'e saniyeler içinde deploy edin.",
-    btn_install: "Hemen Kur", btn_demo: "Demo'yu Gör", btn_docs: "Dökümantasyon",
-    feat1_title: "GitHub Tabanlı", feat1_desc: "Deponuz hem kod hem de veritabanı. Ek sunucu gerekmez.",
-    feat2_title: "Modüler", feat2_desc: "Sadece ihtiyacınız olan modülleri etkinleştirin. Hafif, hızlı.",
-    feat3_title: "Admin Panel", feat3_desc: "Tarayıcıdan içerik oluşturun, düzenleyin, yayınlayın.",
-    feat4_title: "Çoklu Dil", feat4_desc: "TR, EN, AR, DE, FR yerleşik destek.",
-    feat5_title: "Tek Tıkla Deploy", feat5_desc: "Vercel, Netlify, GitHub Pages — tek komutla canlıya alın.",
-    feat6_title: "Yapay Zeka Hazır", feat6_desc: "AI asistanlarla içerik üretimine hazır API.",
-    install_title: "Kurulum",
-    demo_title: "Canlı Demo"
+    nav_home:"Ana Sayfa",nav_install:"Kurulum",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",
+    hero_tag:"GitHub Tabanlı CMS",
+    hero_title:"Tek Tıkla GitHub'ta <span class=\"hl\">Canlı Site</span>",
+    hero_sub:"GitHub repo'nuz = veri tabanınız. Markdown ile içerik, JSON ile ayarlar.",
+    btn_install:"Hemen Kur",btn_demo:"Demo'yu Gör",btn_docs:"Dökümantasyon",
+    feat1_title:"GitHub Tabanlı",feat1_desc:"Deponuz hem kod hem de veritabanı. Ek sunucu gerekmez.",
+    feat2_title:"Modüler",feat2_desc:"Sadece ihtiyacınız olan modülleri etkinleştirin. Hafif, hızlı.",
+    feat3_title:"Admin Panel",feat3_desc:"Tarayıcıdan içerik oluşturun, düzenleyin, yayınlayın.",
+    feat4_title:"Çoklu Dil",feat4_desc:"TR, EN, AR, DE, FR yerleşik destek.",
+    feat5_title:"Tek Tıkla Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages anında.",
+    feat6_title:"Yapay Zeka Hazır",feat6_desc:"AI asistanlarla içerik üretimine hazır API.",
+    install_title:"Kurulum",demo_title:"Canlı Demo"
   },
   en: {
-    nav_home: "Home", nav_install: "Install", nav_demo: "Demo",
-    nav_api: "API", nav_admin: "Admin",
-    hero_tag: "GitHub-Native CMS",
-    hero_title: "Live Site on GitHub in One Click",
-    hero_sub: "Your GitHub repo = your database. Markdown for content, JSON for config. Deploy to Vercel, Netlify, or GitHub Pages in seconds.",
-    btn_install: "Get Started", btn_demo: "View Demo", btn_docs: "Documentation",
-    feat1_title: "GitHub Native", feat1_desc: "Your repo is both code and database. No extra server needed.",
-    feat2_title: "Modular", feat2_desc: "Enable only the modules you need. Lightweight and fast.",
-    feat3_title: "Admin Panel", feat3_desc: "Create, edit and publish content from your browser.",
-    feat4_title: "Multi-language", feat4_desc: "Built-in TR, EN, AR, DE, FR support.",
-    feat5_title: "One-Click Deploy", feat5_desc: "Vercel, Netlify, GitHub Pages — go live with one command.",
-    feat6_title: "AI Ready", feat6_desc: "API ready for AI assistant content generation.",
-    install_title: "Installation",
-    demo_title: "Live Demo"
+    nav_home:"Home",nav_install:"Install",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",
+    hero_tag:"GitHub-Native CMS",
+    hero_title:"Live Site on GitHub in <span class=\"hl\">One Click</span>",
+    hero_sub:"Your GitHub repo = your database. Markdown for content, JSON for config.",
+    btn_install:"Get Started",btn_demo:"View Demo",btn_docs:"Documentation",
+    feat1_title:"GitHub Native",feat1_desc:"Your repo is both code and database. No extra server needed.",
+    feat2_title:"Modular",feat2_desc:"Enable only the modules you need. Lightweight and fast.",
+    feat3_title:"Admin Panel",feat3_desc:"Create, edit and publish content from your browser.",
+    feat4_title:"Multi-language",feat4_desc:"Built-in TR, EN, AR, DE, FR support.",
+    feat5_title:"One-Click Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages instantly.",
+    feat6_title:"AI Ready",feat6_desc:"API ready for AI assistant content generation.",
+    install_title:"Installation",demo_title:"Live Demo"
   },
   ar: {
-    nav_home: "الرئيسية", nav_install: "التثبيت", nav_demo: "تجريبي",
-    nav_api: "واجهة برمجية", nav_admin: "لوحة التحكم",
-    hero_tag: "نظام إدارة محتوى على GitHub",
-    hero_title: "موقع مباشر على GitHub بنقرة واحدة",
-    hero_sub: "مستودعك على GitHub هو قاعدة بياناتك. محتوى بـMarkdown، إعدادات بـJSON. انشر على Vercel أو Netlify أو GitHub Pages في ثوانٍ.",
-    btn_install: "ابدأ الآن", btn_demo: "عرض تجريبي", btn_docs: "التوثيق",
-    feat1_title: "مبني على GitHub", feat1_desc: "مستودعك هو كود وقاعدة بيانات في آنٍ واحد.",
-    feat2_title: "نمطي", feat2_desc: "فعّل الوحدات التي تحتاجها فقط. خفيف وسريع.",
-    feat3_title: "لوحة تحكم", feat3_desc: "أنشئ وعدّل وانشر المحتوى من متصفحك.",
-    feat4_title: "متعدد اللغات", feat4_desc: "دعم مدمج للغات: العربية، التركية، الإنجليزية، الألمانية، الفرنسية.",
-    feat5_title: "نشر بنقرة واحدة", feat5_desc: "Vercel, Netlify, GitHub Pages — انشر بأمر واحد.",
-    feat6_title: "جاهز للذكاء الاصطناعي", feat6_desc: "API جاهزة لتوليد المحتوى بالذكاء الاصطناعي.",
-    install_title: "التثبيت",
-    demo_title: "العرض التجريبي"
+    nav_home:"الرئيسية",nav_install:"التثبيت",nav_demo:"تجريبي",nav_api:"API",nav_admin:"لوحة التحكم",
+    hero_tag:"نظام إدارة محتوى على GitHub",
+    hero_title:"موقع مباشر على GitHub <span class=\"hl\">بنقرة واحدة</span>",
+    hero_sub:"مستودعك على GitHub هو قاعدة بياناتك. محتوى بـMarkdown، إعدادات بـJSON.",
+    btn_install:"ابدأ الآن",btn_demo:"عرض تجريبي",btn_docs:"التوثيق",
+    feat1_title:"مبني على GitHub",feat1_desc:"مستودعك هو كود وقاعدة بيانات في آنٍ واحد.",
+    feat2_title:"نمطي",feat2_desc:"فعّل الوحدات التي تحتاجها فقط.",
+    feat3_title:"لوحة تحكم",feat3_desc:"أنشئ وعدّل وانشر المحتوى من متصفحك.",
+    feat4_title:"متعدد اللغات",feat4_desc:"دعم مدمج للغات TR, EN, AR, DE, FR.",
+    feat5_title:"نشر بنقرة واحدة",feat5_desc:"Vercel, Netlify, GitHub Pages فورًا.",
+    feat6_title:"جاهز للذكاء الاصطناعي",feat6_desc:"API جاهزة لتوليد المحتوى.",
+    install_title:"التثبيت",demo_title:"العرض التجريبي"
   },
   de: {
-    nav_home: "Startseite", nav_install: "Installation", nav_demo: "Demo",
-    nav_api: "API", nav_admin: "Admin",
-    hero_tag: "GitHub-natives CMS",
-    hero_title: "Live-Website auf GitHub mit einem Klick",
-    hero_sub: "Ihr GitHub-Repository ist Ihre Datenbank. Markdown für Inhalte, JSON für Konfiguration. In Sekunden auf Vercel, Netlify oder GitHub Pages deployen.",
-    btn_install: "Jetzt starten", btn_demo: "Demo ansehen", btn_docs: "Dokumentation",
-    feat1_title: "GitHub-nativ", feat1_desc: "Ihr Repository ist gleichzeitig Code und Datenbank.",
-    feat2_title: "Modular", feat2_desc: "Aktivieren Sie nur die Module, die Sie benötigen.",
-    feat3_title: "Admin-Panel", feat3_desc: "Erstellen, bearbeiten und veröffentlichen Sie Inhalte im Browser.",
-    feat4_title: "Mehrsprachig", feat4_desc: "Eingebaute Unterstützung für TR, EN, AR, DE, FR.",
-    feat5_title: "Ein-Klick-Deploy", feat5_desc: "Vercel, Netlify, GitHub Pages — mit einem Befehl live gehen.",
-    feat6_title: "KI-bereit", feat6_desc: "API bereit für KI-gestützte Inhaltserstellung.",
-    install_title: "Installation",
-    demo_title: "Live-Demo"
+    nav_home:"Startseite",nav_install:"Installation",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",
+    hero_tag:"GitHub-natives CMS",
+    hero_title:"Live-Website auf GitHub mit <span class=\"hl\">einem Klick</span>",
+    hero_sub:"Ihr GitHub-Repository ist Ihre Datenbank. Markdown für Inhalte, JSON für Konfiguration.",
+    btn_install:"Jetzt starten",btn_demo:"Demo ansehen",btn_docs:"Dokumentation",
+    feat1_title:"GitHub-nativ",feat1_desc:"Ihr Repository ist gleichzeitig Code und Datenbank.",
+    feat2_title:"Modular",feat2_desc:"Aktivieren Sie nur die Module, die Sie benötigen.",
+    feat3_title:"Admin-Panel",feat3_desc:"Erstellen und bearbeiten Sie Inhalte im Browser.",
+    feat4_title:"Mehrsprachig",feat4_desc:"Eingebaute Unterstützung für TR, EN, AR, DE, FR.",
+    feat5_title:"Ein-Klick-Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages sofort.",
+    feat6_title:"KI-bereit",feat6_desc:"API bereit für KI-gestützte Inhaltserstellung.",
+    install_title:"Installation",demo_title:"Live-Demo"
   },
   fr: {
-    nav_home: "Accueil", nav_install: "Installation", nav_demo: "Démo",
-    nav_api: "API", nav_admin: "Admin",
-    hero_tag: "CMS natif GitHub",
-    hero_title: "Site en direct sur GitHub en un clic",
-    hero_sub: "Votre dépôt GitHub est votre base de données. Markdown pour le contenu, JSON pour la config. Déployez sur Vercel, Netlify ou GitHub Pages en quelques secondes.",
-    btn_install: "Commencer", btn_demo: "Voir la démo", btn_docs: "Documentation",
-    feat1_title: "Natif GitHub", feat1_desc: "Votre dépôt est à la fois code et base de données.",
-    feat2_title: "Modulaire", feat2_desc: "Activez uniquement les modules dont vous avez besoin.",
-    feat3_title: "Panneau admin", feat3_desc: "Créez, modifiez et publiez du contenu depuis votre navigateur.",
-    feat4_title: "Multilingue", feat4_desc: "Support intégré TR, EN, AR, DE, FR.",
-    feat5_title: "Déploiement en un clic", feat5_desc: "Vercel, Netlify, GitHub Pages — mise en ligne en une commande.",
-    feat6_title: "Prêt pour l'IA", feat6_desc: "API prête pour la génération de contenu par IA.",
-    install_title: "Installation",
-    demo_title: "Démo en direct"
+    nav_home:"Accueil",nav_install:"Installation",nav_demo:"Démo",nav_api:"API",nav_admin:"Admin",
+    hero_tag:"CMS natif GitHub",
+    hero_title:"Site en direct sur GitHub en <span class=\"hl\">un clic</span>",
+    hero_sub:"Votre dépôt GitHub est votre base de données. Markdown pour le contenu, JSON pour la config.",
+    btn_install:"Commencer",btn_demo:"Voir la démo",btn_docs:"Documentation",
+    feat1_title:"Natif GitHub",feat1_desc:"Votre dépôt est à la fois code et base de données.",
+    feat2_title:"Modulaire",feat2_desc:"Activez uniquement les modules dont vous avez besoin.",
+    feat3_title:"Panneau admin",feat3_desc:"Créez et publiez du contenu depuis votre navigateur.",
+    feat4_title:"Multilingue",feat4_desc:"Support intégré TR, EN, AR, DE, FR.",
+    feat5_title:"Déploiement en un clic",feat5_desc:"Vercel, Netlify, GitHub Pages instantanément.",
+    feat6_title:"Prêt pour l'IA",feat6_desc:"API prête pour la génération de contenu par IA.",
+    install_title:"Installation",demo_title:"Démo en direct"
   }
 };
 
-var _lang = localStorage.getItem('syl_lang') || (navigator.language||'tr').substring(0,2);
-if(!SYL_I18N[_lang]) _lang='en';
+var _lang = localStorage.getItem('syl_lang') || 'tr';
+if(!SYL_I18N[_lang]) _lang='tr';
 
 function t(key){ return (SYL_I18N[_lang]||SYL_I18N.en)[key] || key; }
 
@@ -343,7 +334,11 @@ function applyI18n(){
   }
 }
 
-document.addEventListener('DOMContentLoaded', applyI18n);
+document.addEventListener('DOMContentLoaded', function(){
+  applyI18n();
+  var sel=document.querySelector('.lang-sel');
+  if(sel) sel.value=_lang;
+});
 
 </script>
 </body></html>
