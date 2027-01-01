@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYL CMS — GitHub'ta Yönetilebilir Web Sitesi | One-Click Deploy</title>
+<meta name="description" content="GitHub deposu üzerinde çalışan açık kaynak CMS. Vercel, Netlify veya GitHub Pages'e tek tıkla kur. Markdown içerik, JSON ayarlar, tarayıcı tabanlı admin panel.">
+<meta name="keywords" content="github cms,github yönetilebilir site,headless cms,one click deploy,github pages cms,vercel cms,netlify cms,syl cms,açık kaynak cms,github static cms,markdown cms,javascript cms">
+<link rel="canonical" href="https://sylcms.github.io/">
+<meta property="og:title" content="SYL CMS — GitHub'ta Yönetilebilir Web Sitesi">
+<meta property="og:description" content="GitHub deposu = veritabanı. Tek tıkla kur, tarayıcıdan yönet.">
+<meta property="og:url" content="https://sylcms.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"SYL CMS",
+  "description":"GitHub-native content management system. Deploy to Vercel, Netlify or GitHub Pages in one click.",
+  "url":"https://sylcms.github.io",
+  "applicationCategory":"WebApplication",
+  "operatingSystem":"Web",
+  "license":"https://opensource.org/licenses/MIT",
+  "author":{"@type":"Person","name":"Mustafa Soylu","url":"https://github.com/mustafa-soylu-full-stack-developer"}
+}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:#E8192C;--a:#F5C842;--bg:#050505;--bg2:#0d0d0d;--txt:#f0ede8;--mu:#888;--bd:#222}
+html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6}
+/* NAV */
+nav{position:sticky;top:0;z-index:300;background:rgba(5,5,5,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bd);height:52px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem}
+.nav-logo{font-size:1.05rem;font-weight:800;color:var(--a);text-decoration:none;letter-spacing:-0.5px}
+.nav-logo span{color:var(--k)}
+.nav-links{display:flex;align-items:center;gap:.2rem}
+.nav-links a{color:var(--mu);text-decoration:none;padding:.32rem .7rem;border-radius:5px;font-size:.82rem;transition:all .15s}
+.nav-links a:hover,.nav-links a.on{color:var(--a);background:rgba(245,200,66,.09)}
+.nav-right{display:flex;align-items:center;gap:.5rem}
+.lang-sel{background:#1a1a1a;border:1px solid var(--bd);color:var(--txt);padding:.2rem .5rem;
+  border-radius:5px;font-size:.75rem;cursor:pointer}
+.btn-gh{background:var(--k);color:#fff;padding:.3rem .8rem;border-radius:5px;font-size:.78rem;
+  text-decoration:none;font-weight:600}
+/* HERO */
+.hero{padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(232,25,44,.12),transparent);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:.4rem;background:rgba(232,25,44,.1);
+  border:1px solid rgba(232,25,44,.3);border-radius:20px;padding:.25rem .9rem;
+  font-size:.72rem;color:var(--k);letter-spacing:1px;text-transform:uppercase;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(1.8rem,5vw,3.5rem);font-weight:800;line-height:1.1;
+  margin-bottom:1rem;letter-spacing:-1px}
+.hero h1 .hl{color:var(--a)}
+.hero p{color:var(--mu);font-size:clamp(.9rem,2vw,1.05rem);max-width:580px;margin:0 auto 2rem}
+.hero-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.65rem 1.6rem;border-radius:8px;font-weight:700;font-size:.88rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:all .2s}
+.btn-primary{background:var(--k);color:#fff}.btn-primary:hover{background:#c8101d}
+.btn-secondary{background:rgba(245,200,66,.1);color:var(--a);border:1px solid rgba(245,200,66,.3)}
+.btn-secondary:hover{background:rgba(245,200,66,.18)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--bd)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+/* CODE PREVIEW */
+.code-preview{background:#0d0d0d;border:1px solid var(--bd);border-radius:12px;
+  padding:1rem 1.4rem;font-family:monospace;font-size:.78rem;
+  max-width:500px;margin:2rem auto 0;text-align:left;position:relative}
+.cp-bar{display:flex;gap:.4rem;margin-bottom:.7rem}
+.cp-dot{width:11px;height:11px;border-radius:50%}
+.kw{color:#ff7b72}.fn{color:#d2a8ff}.st{color:#a5d6ff}.cm{color:#8b949e}
+/* STATS */
+.stats{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:2rem 1.5rem}
+.stats-g{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem}
+.stat{text-align:center}
+.stat-n{font-size:2rem;font-weight:800;color:var(--a);font-family:monospace}
+.stat-l{font-size:.72rem;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-top:.2rem}
+/* FEATURES */
+.features{padding:4rem 1.5rem}
+.features h2{text-align:center;font-size:1.6rem;margin-bottom:.5rem}
+.features .sub{text-align:center;color:var(--mu);margin-bottom:2.5rem;font-size:.88rem}
+.feat-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.feat-card{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:1.4rem;
+  transition:border-color .2s,transform .2s}
+.feat-card:hover{border-color:var(--k);transform:translateY(-2px)}
+.feat-icon{font-size:1.6rem;margin-bottom:.6rem}
+.feat-card h3{font-size:.95rem;font-weight:700;margin-bottom:.3rem;color:var(--a)}
+.feat-card p{font-size:.82rem;color:var(--mu)}
+/* HOW IT WORKS */
+.how{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:4rem 1.5rem}
+.how h2{text-align:center;font-size:1.5rem;margin-bottom:2rem}
+.steps{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.step{display:flex;align-items:flex-start;gap:1rem;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:1.2rem}
+.step-n{width:36px;height:36px;background:var(--k);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+.step h3{font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+.step p{font-size:.8rem;color:var(--mu)}
+/* CTA */
+.cta{padding:4rem 1.5rem;text-align:center}
+.cta h2{font-size:1.6rem;margin-bottom:.5rem}
+.cta p{color:var(--mu);margin-bottom:1.5rem;font-size:.88rem}
+/* FOOTER */
+
+.syl-footer{background:#0a0a0a;border-top:1px solid #222;padding:1.2rem 1.5rem;text-align:center;margin-top:3rem}
+.syl-footer-inner{max-width:900px;margin:0 auto}
+.syl-credit{font-size:12px;color:#888;line-height:1.6;margin-top:.4rem}
+.syl-credit a{color:#e8192c;text-decoration:none}
+.syl-credit a:hover{text-decoration:underline}
+
+/* RESPONSIVE */
+@media(max-width:600px){.nav-links{display:none}.hero{padding:3.5rem 1rem 2.5rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">SYL<span>CMS</span></a>
+  <div class="nav-links">
+    <a href="/" class="on" data-i18n="nav_home">Ana Sayfa</a>
+    <a href="/install/" data-i18n="nav_install">Kurulum</a>
+    <a href="/demo/" data-i18n="nav_demo">Demo</a>
+    <a href="/api/" data-i18n="nav_api">API</a>
+    <a href="/admin/" data-i18n="nav_admin">Admin</a>
+  </div>
+  <div class="nav-right">
+    <select class="lang-sel" onchange="setLang(this.value)">
+      <option value="tr">🇹🇷 TR</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="ar">🇸🇦 AR</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="fr">🇫🇷 FR</option>
+    </select>
+    <a class="btn-gh" href="https://github.com/sylcms" target="_blank" rel="noopener">GitHub ★</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#E8192C" opacity=".8"/></svg>
+    <span data-i18n="hero_tag">GitHub Tabanlı CMS</span>
+  </div>
+  <h1><span data-i18n="hero_title">Tek Tıkla GitHub'ta <span class="hl">Canlı Site</span></span></h1>
+  <p data-i18n="hero_sub">GitHub repo'nuz = veri tabanınız. Markdown ile içerik, JSON ile ayarlar.</p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="/install/" data-i18n="btn_install">Hemen Kur</a>
+    <a class="btn btn-secondary" href="/demo/" data-i18n="btn_demo">Demo'yu Gör</a>
+    <a class="btn btn-ghost" href="https://github.com/sylcms/sylcms.github.io" target="_blank" rel="noopener">GitHub'ta Aç</a>
+  </div>
+  <div class="code-preview">
+    <div class="cp-bar">
+      <div class="cp-dot" style="background:#ff5f56"></div>
+      <div class="cp-dot" style="background:#ffbd2e"></div>
+      <div class="cp-dot" style="background:#27c93f"></div>
+    </div>
+    <pre><span class="cm"># 1. Şablonu fork et</span>
+<span class="kw">gh</span> repo fork sylcms/sylcms.github.io
+
+<span class="cm"># 2. Ayarları yap</span>
+<span class="fn">nano</span> <span class="st">_content/config.json</span>
+
+<span class="cm"># 3. Canlıya al</span>
+<span class="kw">git</span> push  <span class="cm"># Pages otomatik deploy eder</span></pre>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-g">
+    <div class="stat"><div class="stat-n">0</div><div class="stat-l">Sunucu Gerekmiyor</div></div>
+    <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Deploy Platformu</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Dil Desteği</div></div>
+    <div class="stat"><div class="stat-n">MIT</div><div class="stat-l">Lisans</div></div>
+  </div>
+</div>
+
+<section class="features">
+  <h2>Neden SYL CMS?</h2>
+  <p class="sub">Modern geliştirici ihtiyaçları için tasarlandı</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">🐙</div><h3 data-i18n="feat1_title">GitHub Tabanlı</h3><p data-i18n="feat1_desc">Deponuz hem kod hem de veritabanı.</p></div>
+    <div class="feat-card"><div class="feat-icon">🧩</div><h3 data-i18n="feat2_title">Modüler</h3><p data-i18n="feat2_desc">Sadece ihtiyacınız olan modülleri etkinleştirin.</p></div>
+    <div class="feat-card"><div class="feat-icon">🖥️</div><h3 data-i18n="feat3_title">Admin Panel</h3><p data-i18n="feat3_desc">Tarayıcıdan içerik oluşturun ve yönetin.</p></div>
+    <div class="feat-card"><div class="feat-icon">🌍</div><h3 data-i18n="feat4_title">Çoklu Dil</h3><p data-i18n="feat4_desc">TR, EN, AR, DE, FR yerleşik destek.</p></div>
+    <div class="feat-card"><div class="feat-icon">⚡</div><h3 data-i18n="feat5_title">Tek Tıkla Deploy</h3><p data-i18n="feat5_desc">Vercel, Netlify, GitHub Pages anında.</p></div>
+    <div class="feat-card"><div class="feat-icon">🤖</div><h3 data-i18n="feat6_title">Yapay Zeka Hazır</h3><p data-i18n="feat6_desc">AI asistanlarla içerik üretimine hazır.</p></div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>Nasıl Çalışır?</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div><h3>Fork Et</h3><p>Bu şablonu GitHub'da fork edin. Tek tıkla kendi hesabınıza kopyalanır.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div><h3>Yapılandır</h3><p><code style="color:var(--a)">_content/config.json</code> dosyasını düzenleyin. Site adı, dil, tema seçin.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div><h3>Deploy Et</h3><p>GitHub Pages otomatik aktif olur. Vercel/Netlify için tek komut yeterli.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div><h3>Yönet</h3><p><code style="color:var(--a)">/admin/</code> panelinden içerik oluşturun, düzenleyin, yayınlayın.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Hemen Başlayın</h2>
+  <p>Ücretsiz, açık kaynak, sunucu gerektirmiyor.</p>
+  <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-primary" href="/install/">Kurulum Kılavuzu</a>
+    <a class="btn btn-secondary" href="/demo/">Canlı Demo</a>
+    <a class="btn btn-ghost" href="https://github.com/sylcms/sylcms.github.io" target="_blank" rel="noopener">GitHub'ta Yıldızla ⭐</a>
+  </div>
+</section>
+
+<footer class="syl-footer">
+  <div class="syl-footer-inner">
+    <div id="footerLangLinks"></div>
+    <p class="syl-credit" id="footerCredit"></p>
+  </div>
+</footer>
+
+<script>
+
+var SYL_I18N = {
+  tr: {
+    nav_home: "Ana Sayfa", nav_install: "Kurulum", nav_demo: "Demo",
+    nav_api: "API", nav_admin: "Admin",
+    hero_tag: "GitHub Tabanlı CMS",
+    hero_title: "Tek Tıkla GitHub'ta Canlı Site",
+    hero_sub: "GitHub repo'nuz = veri tabanınız. Markdown ile içerik, JSON ile ayarlar. Vercel, Netlify veya GitHub Pages'e saniyeler içinde deploy edin.",
+    btn_install: "Hemen Kur", btn_demo: "Demo'yu Gör", btn_docs: "Dökümantasyon",
+    feat1_title: "GitHub Tabanlı", feat1_desc: "Deponuz hem kod hem de veritabanı. Ek sunucu gerekmez.",
+    feat2_title: "Modüler", feat2_desc: "Sadece ihtiyacınız olan modülleri etkinleştirin. Hafif, hızlı.",
+    feat3_title: "Admin Panel", feat3_desc: "Tarayıcıdan içerik oluşturun, düzenleyin, yayınlayın.",
+    feat4_title: "Çoklu Dil", feat4_desc: "TR, EN, AR, DE, FR yerleşik destek.",
+    feat5_title: "Tek Tıkla Deploy", feat5_desc: "Vercel, Netlify, GitHub Pages — tek komutla canlıya alın.",
+    feat6_title: "Yapay Zeka Hazır", feat6_desc: "AI asistanlarla içerik üretimine hazır API.",
+    install_title: "Kurulum",
+    demo_title: "Canlı Demo"
+  },
+  en: {
+    nav_home: "Home", nav_install: "Install", nav_demo: "Demo",
+    nav_api: "API", nav_admin: "Admin",
+    hero_tag: "GitHub-Native CMS",
+    hero_title: "Live Site on GitHub in One Click",
+    hero_sub: "Your GitHub repo = your database. Markdown for content, JSON for config. Deploy to Vercel, Netlify, or GitHub Pages in seconds.",
+    btn_install: "Get Started", btn_demo: "View Demo", btn_docs: "Documentation",
+    feat1_title: "GitHub Native", feat1_desc: "Your repo is both code and database. No extra server needed.",
+    feat2_title: "Modular", feat2_desc: "Enable only the modules you need. Lightweight and fast.",
+    feat3_title: "Admin Panel", feat3_desc: "Create, edit and publish content from your browser.",
+    feat4_title: "Multi-language", feat4_desc: "Built-in TR, EN, AR, DE, FR support.",
+    feat5_title: "One-Click Deploy", feat5_desc: "Vercel, Netlify, GitHub Pages — go live with one command.",
+    feat6_title: "AI Ready", feat6_desc: "API ready for AI assistant content generation.",
+    install_title: "Installation",
+    demo_title: "Live Demo"
+  },
+  ar: {
+    nav_home: "الرئيسية", nav_install: "التثبيت", nav_demo: "تجريبي",
+    nav_api: "واجهة برمجية", nav_admin: "لوحة التحكم",
+    hero_tag: "نظام إدارة محتوى على GitHub",
+    hero_title: "موقع مباشر على GitHub بنقرة واحدة",
+    hero_sub: "مستودعك على GitHub هو قاعدة بياناتك. محتوى بـMarkdown، إعدادات بـJSON. انشر على Vercel أو Netlify أو GitHub Pages في ثوانٍ.",
+    btn_install: "ابدأ الآن", btn_demo: "عرض تجريبي", btn_docs: "التوثيق",
+    feat1_title: "مبني على GitHub", feat1_desc: "مستودعك هو كود وقاعدة بيانات في آنٍ واحد.",
+    feat2_title: "نمطي", feat2_desc: "فعّل الوحدات التي تحتاجها فقط. خفيف وسريع.",
+    feat3_title: "لوحة تحكم", feat3_desc: "أنشئ وعدّل وانشر المحتوى من متصفحك.",
+    feat4_title: "متعدد اللغات", feat4_desc: "دعم مدمج للغات: العربية، التركية، الإنجليزية، الألمانية، الفرنسية.",
+    feat5_title: "نشر بنقرة واحدة", feat5_desc: "Vercel, Netlify, GitHub Pages — انشر بأمر واحد.",
+    feat6_title: "جاهز للذكاء الاصطناعي", feat6_desc: "API جاهزة لتوليد المحتوى بالذكاء الاصطناعي.",
+    install_title: "التثبيت",
+    demo_title: "العرض التجريبي"
+  },
+  de: {
+    nav_home: "Startseite", nav_install: "Installation", nav_demo: "Demo",
+    nav_api: "API", nav_admin: "Admin",
+    hero_tag: "GitHub-natives CMS",
+    hero_title: "Live-Website auf GitHub mit einem Klick",
+    hero_sub: "Ihr GitHub-Repository ist Ihre Datenbank. Markdown für Inhalte, JSON für Konfiguration. In Sekunden auf Vercel, Netlify oder GitHub Pages deployen.",
+    btn_install: "Jetzt starten", btn_demo: "Demo ansehen", btn_docs: "Dokumentation",
+    feat1_title: "GitHub-nativ", feat1_desc: "Ihr Repository ist gleichzeitig Code und Datenbank.",
+    feat2_title: "Modular", feat2_desc: "Aktivieren Sie nur die Module, die Sie benötigen.",
+    feat3_title: "Admin-Panel", feat3_desc: "Erstellen, bearbeiten und veröffentlichen Sie Inhalte im Browser.",
+    feat4_title: "Mehrsprachig", feat4_desc: "Eingebaute Unterstützung für TR, EN, AR, DE, FR.",
+    feat5_title: "Ein-Klick-Deploy", feat5_desc: "Vercel, Netlify, GitHub Pages — mit einem Befehl live gehen.",
+    feat6_title: "KI-bereit", feat6_desc: "API bereit für KI-gestützte Inhaltserstellung.",
+    install_title: "Installation",
+    demo_title: "Live-Demo"
+  },
+  fr: {
+    nav_home: "Accueil", nav_install: "Installation", nav_demo: "Démo",
+    nav_api: "API", nav_admin: "Admin",
+    hero_tag: "CMS natif GitHub",
+    hero_title: "Site en direct sur GitHub en un clic",
+    hero_sub: "Votre dépôt GitHub est votre base de données. Markdown pour le contenu, JSON pour la config. Déployez sur Vercel, Netlify ou GitHub Pages en quelques secondes.",
+    btn_install: "Commencer", btn_demo: "Voir la démo", btn_docs: "Documentation",
+    feat1_title: "Natif GitHub", feat1_desc: "Votre dépôt est à la fois code et base de données.",
+    feat2_title: "Modulaire", feat2_desc: "Activez uniquement les modules dont vous avez besoin.",
+    feat3_title: "Panneau admin", feat3_desc: "Créez, modifiez et publiez du contenu depuis votre navigateur.",
+    feat4_title: "Multilingue", feat4_desc: "Support intégré TR, EN, AR, DE, FR.",
+    feat5_title: "Déploiement en un clic", feat5_desc: "Vercel, Netlify, GitHub Pages — mise en ligne en une commande.",
+    feat6_title: "Prêt pour l'IA", feat6_desc: "API prête pour la génération de contenu par IA.",
+    install_title: "Installation",
+    demo_title: "Démo en direct"
+  }
+};
+
+var _lang = localStorage.getItem('syl_lang') || (navigator.language||'tr').substring(0,2);
+if(!SYL_I18N[_lang]) _lang='en';
+
+function t(key){ return (SYL_I18N[_lang]||SYL_I18N.en)[key] || key; }
+
+function setLang(l){
+  localStorage.setItem('syl_lang', l);
+  location.reload();
+}
+
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') el.placeholder=t(k);
+    else el.innerHTML=t(k);
+  });
+  // Footer kredi
+  var fc=document.getElementById('footerCredit');
+  if(fc){
+    var credits={
+      tr:'Bu proje <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ekosistemi</a> ile geliştirilmiştir. Geliştirici: <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener"><strong>Mustafa Soylu</strong></a>',
+      en:'Built with <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. Developer: <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener"><strong>Mustafa Soylu</strong></a>',
+      ar:'تم البناء باستخدام <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. المطور: <strong>Mustafa Soylu</strong>',
+      de:'Erstellt mit <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. Entwickler: <strong>Mustafa Soylu</strong>',
+      fr:'Construit avec <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. Développeur: <strong>Mustafa Soylu</strong>'
+    };
+    fc.innerHTML = credits[_lang]||credits['en'];
+  }
+  // Dil seçici
+  var ll=document.getElementById('footerLangLinks');
+  if(ll){
+    ll.innerHTML = ['tr','en','ar','de','fr'].map(function(l){
+      return '<button onclick="setLang(''+l+'')" style="background:'+(l===_lang?'#e8192c':'#333')+';color:#fff;border:none;padding:.2rem .5rem;border-radius:4px;cursor:pointer;font-size:11px;margin:.1rem">'+(l==='tr'?'🇹🇷 TR':l==='en'?'🇬🇧 EN':l==='ar'?'🇸🇦 AR':l==='de'?'🇩🇪 DE':'🇫🇷 FR')+'</button>';
+    }).join(' ');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', applyI18n);
+
+</script>
+</body></html>
