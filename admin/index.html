@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYL CMS Admin Panel</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:#E8192C;--a:#F5C842;--bg:#050505;--bg2:#0d0d0d;--txt:#f0ede8;--mu:#888;--bd:#222;--green:#3fb950}
+html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;height:100%}
+.topbar{height:48px;background:#0d0d0d;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 1rem}
+.topbar .logo{font-size:.95rem;font-weight:800;color:var(--a)} .topbar .logo span{color:var(--k)}
+.topbar-right{display:flex;gap:.5rem;align-items:center}
+.badge-live{background:#1a4731;color:var(--green);border:1px solid #238636;padding:.15rem .5rem;border-radius:4px;font-size:.7rem}
+.btn{padding:.3rem .8rem;border-radius:5px;font-size:.78rem;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-k{background:var(--k);color:#fff}.btn-g{background:#238636;color:#fff}.btn-bd{background:#1a1a1a;color:var(--mu);border:1px solid var(--bd)}
+.layout{display:flex;height:calc(100vh - 48px)}
+.sidebar{width:200px;background:var(--bg2);border-right:1px solid var(--bd);padding:.8rem 0;flex-shrink:0}
+.sidebar a{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;color:var(--mu);text-decoration:none;font-size:.82rem;transition:all .15s}
+.sidebar a:hover,.sidebar a.on{color:var(--a);background:rgba(245,200,66,.07)}
+.sidebar .sep{border-top:1px solid var(--bd);margin:.5rem 0}
+.main{flex:1;overflow:auto;padding:1.2rem}
+.section{display:none}.section.on{display:block}
+/* Login */
+.login-wrap{max-width:400px;margin:3rem auto;background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:2rem}
+.login-wrap h2{margin-bottom:.3rem}
+.login-wrap p{color:var(--mu);font-size:.82rem;margin-bottom:1.2rem}
+.inp{width:100%;background:#0d0303;border:1px solid var(--bd);color:var(--txt);padding:.55rem .8rem;border-radius:6px;font-size:.84rem;margin-bottom:.7rem;outline:none}
+.inp:focus{border-color:var(--k)}
+/* Listings */
+.toolbar{display:flex;gap:.5rem;margin-bottom:1rem;align-items:center}
+.toolbar input{flex:1;background:#0d0d0d;border:1px solid var(--bd);color:var(--txt);padding:.4rem .7rem;border-radius:6px;font-size:.82rem;outline:none}
+.page-list{display:flex;flex-direction:column;gap:.5rem}
+.page-item{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between}
+.page-item .title{font-size:.88rem;font-weight:600}
+.page-item .meta{font-size:.72rem;color:var(--mu);margin-top:.1rem}
+.page-item .actions{display:flex;gap:.3rem}
+/* Editor */
+.editor-header{display:flex;gap:.5rem;margin-bottom:1rem;align-items:center}
+.editor-title-inp{flex:1;background:#0d0d0d;border:1px solid var(--bd);color:var(--txt);padding:.45rem .8rem;border-radius:6px;font-size:1rem;font-weight:600;outline:none}
+#md-editor{width:100%;min-height:320px;background:#0d0303;border:1px solid var(--bd);color:#ccc;padding:.8rem;border-radius:8px;font-family:monospace;font-size:.82rem;resize:vertical;outline:none;line-height:1.6}
+#md-editor:focus{border-color:var(--k)}
+.editor-meta{display:flex;gap:.7rem;margin-top:.7rem;flex-wrap:wrap}
+.meta-field label{font-size:.72rem;color:var(--mu);display:block;margin-bottom:.2rem}
+.meta-field select,.meta-field input{background:#0d0d0d;border:1px solid var(--bd);color:var(--txt);padding:.3rem .6rem;border-radius:5px;font-size:.78rem;outline:none}
+/* Status */
+.status-bar{position:fixed;bottom:1rem;right:1rem;background:#1a4731;border:1px solid #238636;color:#3fb950;padding:.4rem .9rem;border-radius:6px;font-size:.78rem;display:none}
+.status-bar.show{display:block}
+
+.syl-footer{background:#0a0a0a;border-top:1px solid #222;padding:1.2rem 1.5rem;text-align:center;margin-top:3rem}
+.syl-footer-inner{max-width:900px;margin:0 auto}
+.syl-credit{font-size:12px;color:#888;line-height:1.6;margin-top:.4rem}
+.syl-credit a{color:#e8192c;text-decoration:none}
+.syl-credit a:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div style="height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg)">
+    <div class="login-wrap">
+      <h2>🔐 SYL CMS Admin</h2>
+      <p>GitHub Personal Access Token ile giriş yapın. Token repo okuma/yazma iznine sahip olmalıdır.</p>
+      <input class="inp" type="password" id="tokenInp" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+      <input class="inp" type="text" id="repoInp" placeholder="kullaniciadi/repo-adi (ör: sylcms/sylcms.github.io)">
+      <button class="btn btn-k" style="width:100%;padding:.55rem" onclick="doLogin()">Giriş Yap</button>
+      <p style="margin-top:.8rem;font-size:.72rem;color:var(--mu)">Token yerel olarak saklanır, sunucuya gönderilmez.</p>
+      <p style="margin-top:.4rem;font-size:.7rem;color:var(--mu)">
+        <a href="https://github.com/settings/tokens/new?description=SYL+CMS+Admin&scopes=repo" target="_blank" rel="noopener" style="color:var(--a)">Token oluştur →</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appPage" style="display:none;height:100vh;overflow:hidden;display:none;flex-direction:column">
+  <div class="topbar">
+    <div class="logo">SYL<span>CMS</span> <span class="badge-live" id="repoLabel"></span></div>
+    <div class="topbar-right">
+      <button class="btn btn-g" onclick="newPage()">+ Yeni Sayfa</button>
+      <button class="btn btn-bd" onclick="doLogout()">Çıkış</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <a href="#" class="on" onclick="showSec('pages',this)" id="nav-pages">📄 Sayfalar</a>
+      <a href="#" onclick="showSec('posts',this)" id="nav-posts">✏️ Yazılar</a>
+      <a href="#" onclick="showSec('media',this)" id="nav-media">🖼️ Medya</a>
+      <div class="sep"></div>
+      <a href="#" onclick="showSec('settings',this)" id="nav-settings">⚙️ Ayarlar</a>
+      <a href="/" target="_blank">🌐 Siteyi Gör</a>
+    </div>
+    <div class="main">
+      <!-- Sayfalar -->
+      <div class="section on" id="sec-pages">
+        <div class="toolbar">
+          <input type="search" placeholder="Sayfa ara...">
+          <button class="btn btn-k" onclick="newPage()">+ Yeni</button>
+        </div>
+        <div class="page-list" id="pageList"><p style="color:var(--mu);font-size:.84rem">Yükleniyor...</p></div>
+      </div>
+      <!-- Yazılar -->
+      <div class="section" id="sec-posts">
+        <div class="toolbar">
+          <input type="search" placeholder="Yazı ara...">
+          <button class="btn btn-k" onclick="newPost()">+ Yeni Yazı</button>
+        </div>
+        <div class="page-list" id="postList"><p style="color:var(--mu);font-size:.84rem">Yükleniyor...</p></div>
+      </div>
+      <!-- Editor -->
+      <div class="section" id="sec-editor">
+        <div class="editor-header">
+          <button class="btn btn-bd" onclick="showSec('pages', document.getElementById('nav-pages'))">&larr; Geri</button>
+          <input class="editor-title-inp" id="editorTitle" placeholder="Sayfa başlığı...">
+          <button class="btn btn-g" onclick="savePage()">💾 Kaydet</button>
+        </div>
+        <textarea id="md-editor" placeholder="Markdown içerik buraya..."></textarea>
+        <div class="editor-meta">
+          <div class="meta-field">
+            <label>URL Yolu</label>
+            <input type="text" id="editorSlug" placeholder="/hakkimizda/">
+          </div>
+          <div class="meta-field">
+            <label>Durum</label>
+            <select id="editorStatus">
+              <option value="published">Yayında</option>
+              <option value="draft">Taslak</option>
+            </select>
+          </div>
+          <div class="meta-field">
+            <label>Dil</label>
+            <select id="editorLang">
+              <option value="tr">Türkçe</option>
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+              <option value="de">Deutsch</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <!-- Ayarlar -->
+      <div class="section" id="sec-settings">
+        <h2 style="margin-bottom:1rem;font-size:1.1rem">Ayarlar</h2>
+        <div style="max-width:500px">
+          <label style="font-size:.8rem;color:var(--mu);display:block;margin-bottom:.3rem">Site Adı</label>
+          <input class="inp" id="cfg-name" placeholder="Benim Sitem">
+          <label style="font-size:.8rem;color:var(--mu);display:block;margin-bottom:.3rem">Açıklama</label>
+          <input class="inp" id="cfg-desc" placeholder="Site açıklaması">
+          <label style="font-size:.8rem;color:var(--mu);display:block;margin-bottom:.3rem">Varsayılan Dil</label>
+          <select class="inp" id="cfg-lang">
+            <option value="tr">Türkçe</option><option value="en">English</option>
+            <option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option>
+          </select>
+          <button class="btn btn-g" style="margin-top:.5rem" onclick="saveConfig()">Kaydet</button>
+        </div>
+      </div>
+      <!-- Medya -->
+      <div class="section" id="sec-media">
+        <p style="color:var(--mu);font-size:.84rem">Medya yönetimi yakında eklenecek.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="status-bar" id="statusBar">✓ Kaydedildi</div>
+
+<script>
+var _tok='', _repo='', _branch='main';
+
+function doLogin(){
+  _tok = document.getElementById('tokenInp').value.trim();
+  _repo = document.getElementById('repoInp').value.trim();
+  if(!_tok||!_repo){alert('Token ve repo adı gerekli'); return;}
+  localStorage.setItem('syl_tok', _tok);
+  localStorage.setItem('syl_repo', _repo);
+  showApp();
+}
+
+function doLogout(){
+  localStorage.removeItem('syl_tok');
+  localStorage.removeItem('syl_repo');
+  location.reload();
+}
+
+function showApp(){
+  document.getElementById('loginPage').style.display='none';
+  var app=document.getElementById('appPage');
+  app.style.display='flex';
+  document.getElementById('repoLabel').textContent=_repo;
+  loadPages();
+}
+
+function showSec(id, btn){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('on');});
+  document.querySelectorAll('.sidebar a').forEach(function(a){a.classList.remove('on');});
+  document.getElementById('sec-'+id).classList.add('on');
+  if(btn) btn.classList.add('on');
+  if(id==='posts') loadPosts();
+}
+
+function ghApi(method, path, body){
+  return fetch('https://api.github.com'+path, {
+    method: method,
+    headers: {
+      'Authorization': 'token '+_tok,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function(r){return r.json();});
+}
+
+function loadPages(){
+  ghApi('GET', '/repos/'+_repo+'/contents/_content/pages').then(function(files){
+    var list=document.getElementById('pageList');
+    if(!Array.isArray(files)){list.innerHTML='<p style="color:var(--mu);font-size:.84rem">_content/pages klasörü bulunamadı.</p>';return;}
+    list.innerHTML = files.filter(function(f){return f.name.endsWith('.md');}).map(function(f){
+      return '<div class="page-item"><div><div class="title">'+f.name.replace('.md','')+'</div><div class="meta">'+f.path+'</div></div>'
+        +'<div class="actions"><button class="btn btn-bd" onclick="editFile(''+f.path+'',''+f.sha+'')">Düzenle</button>'
+        +'<button class="btn btn-k" onclick="deleteFile(''+f.path+'',''+f.sha+'')">Sil</button></div></div>';
+    }).join('') || '<p style="color:var(--mu);font-size:.84rem">Henüz sayfa yok.</p>';
+  });
+}
+
+function loadPosts(){
+  ghApi('GET', '/repos/'+_repo+'/contents/_content/posts').then(function(files){
+    var list=document.getElementById('postList');
+    if(!Array.isArray(files)){list.innerHTML='<p style="color:var(--mu);font-size:.84rem">_content/posts klasörü bulunamadı.</p>';return;}
+    list.innerHTML = files.filter(function(f){return f.name.endsWith('.md');}).map(function(f){
+      return '<div class="page-item"><div><div class="title">'+f.name.replace('.md','')+'</div><div class="meta">'+f.path+'</div></div>'
+        +'<div class="actions"><button class="btn btn-bd" onclick="editFile(''+f.path+'',''+f.sha+'')">Düzenle</button></div></div>';
+    }).join('') || '<p style="color:var(--mu);font-size:.84rem">Henüz yazı yok.</p>';
+  });
+}
+
+function newPage(){
+  document.getElementById('editorTitle').value='';
+  document.getElementById('md-editor').value='';
+  document.getElementById('editorSlug').value='';
+  window._editPath=null; window._editSha=null;
+  showSec('editor',null);
+}
+
+function newPost(){
+  document.getElementById('editorTitle').value='';
+  document.getElementById('md-editor').value='# Yeni Yazı\n\nİçeriğinizi buraya yazın.';
+  document.getElementById('editorSlug').value='';
+  window._editPath='_content/posts/yeni-yazi.md';
+  window._editSha=null;
+  showSec('editor',null);
+}
+
+function editFile(path, sha){
+  window._editPath=path; window._editSha=sha;
+  ghApi('GET', '/repos/'+_repo+'/contents/'+path).then(function(f){
+    var content=atob(f.content.replace(/\n/g,''));
+    document.getElementById('editorTitle').value=path.split('/').pop().replace('.md','');
+    document.getElementById('md-editor').value=content;
+    showSec('editor',null);
+  });
+}
+
+function savePage(){
+  var title=document.getElementById('editorTitle').value.trim();
+  var content=document.getElementById('md-editor').value;
+  var slug=document.getElementById('editorSlug').value.trim()||'_content/pages/'+title.toLowerCase().replace(/\s+/g,'-')+'.md';
+  var path=window._editPath||slug;
+  var body={message:'content: '+title+' guncellendi', content:btoa(unescape(encodeURIComponent(content))), branch:_branch};
+  if(window._editSha) body.sha=window._editSha;
+  ghApi('PUT', '/repos/'+_repo+'/contents/'+path, body).then(function(){
+    showStatus('✓ Kaydedildi: '+path);
+    loadPages();
+  });
+}
+
+function deleteFile(path, sha){
+  if(!confirm(path+' silinsin mi?')) return;
+  ghApi('DELETE', '/repos/'+_repo+'/contents/'+path, {message:'content: '+path+' silindi', sha:sha, branch:_branch})
+    .then(function(){showStatus('Silindi'); loadPages();});
+}
+
+function saveConfig(){
+  var cfg={
+    site_name: document.getElementById('cfg-name').value,
+    description: document.getElementById('cfg-desc').value,
+    lang: document.getElementById('cfg-lang').value,
+    footer_credit: true
+  };
+  var content=btoa(JSON.stringify(cfg,null,2));
+  ghApi('GET', '/repos/'+_repo+'/contents/_content/config.json').then(function(f){
+    var body={message:'config: guncellendi', content:content, branch:_branch};
+    if(f&&f.sha) body.sha=f.sha;
+    return ghApi('PUT', '/repos/'+_repo+'/contents/_content/config.json', body);
+  }).then(function(){showStatus('✓ Ayarlar kaydedildi');});
+}
+
+function showStatus(msg){
+  var bar=document.getElementById('statusBar');
+  bar.textContent=msg; bar.classList.add('show');
+  setTimeout(function(){bar.classList.remove('show');},2500);
+}
+
+// Init
+window.addEventListener('DOMContentLoaded', function(){
+  _tok=localStorage.getItem('syl_tok')||'';
+  _repo=localStorage.getItem('syl_repo')||'';
+  if(_tok&&_repo) showApp();
+});
+</script>
+</body></html>
