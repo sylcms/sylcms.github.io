@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYL CMS Canlı Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:#E8192C;--a:#F5C842;--bg:#050505;--bg2:#0d0d0d;--txt:#f0ede8;--mu:#888;--bd:#222}
+html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+nav{height:52px;background:rgba(5,5,5,.95);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 1.5rem;gap:1rem}
+.logo{font-size:1.05rem;font-weight:800;color:var(--a);text-decoration:none}.logo span{color:var(--k)}
+nav a{color:var(--mu);text-decoration:none;font-size:.82rem;padding:.3rem .6rem;border-radius:5px}
+nav a:hover{color:var(--a)}
+.wrap{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+h1{font-size:1.7rem;margin-bottom:.4rem}
+.sub{color:var(--mu);margin-bottom:2rem;font-size:.88rem}
+.demo-frame{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.demo-bar{background:#1a1a1a;padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--bd)}
+.demo-dot{width:11px;height:11px;border-radius:50%}
+.demo-url{background:#0d0d0d;border:1px solid var(--bd);border-radius:4px;padding:.2rem .7rem;font-size:.75rem;color:var(--mu);flex:1;font-family:monospace}
+.demo-content{padding:2rem}
+.demo-content h2{font-size:1.3rem;color:var(--a);margin-bottom:.5rem}
+.demo-content p{color:var(--mu);font-size:.88rem;margin-bottom:1rem}
+.demo-btns{display:flex;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.btn{padding:.5rem 1.1rem;border-radius:7px;font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer;border:none}
+.btn-k{background:var(--k);color:#fff}.btn-a{background:rgba(245,200,66,.1);color:var(--a);border:1px solid rgba(245,200,66,.3)}
+
+.syl-footer{background:#0a0a0a;border-top:1px solid #222;padding:1.2rem 1.5rem;text-align:center;margin-top:3rem}
+.syl-footer-inner{max-width:900px;margin:0 auto}
+.syl-credit{font-size:12px;color:#888;line-height:1.6;margin-top:.4rem}
+.syl-credit a{color:#e8192c;text-decoration:none}
+.syl-credit a:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">SYL<span>CMS</span></a>
+  <a href="/">Ana Sayfa</a>
+  <a href="/install/">Kurulum</a>
+  <a href="/demo/" style="color:var(--a)">Demo</a>
+  <a href="/api/">API</a>
+  <a href="/admin/">Admin</a>
+</nav>
+<div class="wrap">
+  <h1>🎮 Canlı Demo</h1>
+  <p class="sub">SYL CMS'i tarayıcıda test edin — kurulum gerekmez</p>
+
+  <div class="demo-frame">
+    <div class="demo-bar">
+      <div class="demo-dot" style="background:#ff5f56"></div>
+      <div class="demo-dot" style="background:#ffbd2e"></div>
+      <div class="demo-dot" style="background:#27c93f"></div>
+      <div class="demo-url">sylcms.github.io/admin/</div>
+    </div>
+    <div class="demo-content">
+      <h2>Admin Panel Demo</h2>
+      <p>Demo için test hesabı bilgileri:</p>
+      <p><strong style="color:var(--a)">Repo:</strong> sylcms/sylcms.github.io</p>
+      <p><strong style="color:var(--a)">Token:</strong> Kendi GitHub token'ınızı kullanın (salt okunur yeterli)</p>
+      <p style="margin-top:.8rem;font-size:.8rem">Admin paneli doğrudan GitHub API üzerinden çalışır. Token'ınız yerel olarak saklanır, hiçbir sunucuya gönderilmez.</p>
+      <div class="demo-btns">
+        <a class="btn btn-k" href="/admin/">Admin Paneli Aç</a>
+        <a class="btn btn-a" href="https://github.com/sylcms/sylcms.github.io" target="_blank" rel="noopener">GitHub'ta İncele</a>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="syl-footer">
+  <div class="syl-footer-inner">
+    <div id="footerLangLinks"></div>
+    <p class="syl-credit" id="footerCredit">Built with <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. Developer: <strong>Mustafa Soylu</strong></p>
+  </div>
+</footer>
+</body></html>
