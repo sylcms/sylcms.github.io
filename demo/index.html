@@ -3,74 +3,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SYL CMS Canlı Demo</title>
+<title>SYL CMS Demo | Canli Ornek</title>
+<meta name="description" content="SYL CMS canli demo. Admin paneli, icerik yonetimi ve deploy sistemini aninda deneyin.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--k:#E8192C;--a:#F5C842;--bg:#050505;--bg2:#0d0d0d;--txt:#f0ede8;--mu:#888;--bd:#222}
-html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-nav{height:52px;background:rgba(5,5,5,.95);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 1.5rem;gap:1rem}
-.logo{font-size:1.05rem;font-weight:800;color:var(--a);text-decoration:none}.logo span{color:var(--k)}
-nav a{color:var(--mu);text-decoration:none;font-size:.82rem;padding:.3rem .6rem;border-radius:5px}
-nav a:hover{color:var(--a)}
-.wrap{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
-h1{font-size:1.7rem;margin-bottom:.4rem}
-.sub{color:var(--mu);margin-bottom:2rem;font-size:.88rem}
-.demo-frame{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
-.demo-bar{background:#1a1a1a;padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--bd)}
-.demo-dot{width:11px;height:11px;border-radius:50%}
-.demo-url{background:#0d0d0d;border:1px solid var(--bd);border-radius:4px;padding:.2rem .7rem;font-size:.75rem;color:var(--mu);flex:1;font-family:monospace}
-.demo-content{padding:2rem}
-.demo-content h2{font-size:1.3rem;color:var(--a);margin-bottom:.5rem}
-.demo-content p{color:var(--mu);font-size:.88rem;margin-bottom:1rem}
-.demo-btns{display:flex;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap}
-.btn{padding:.5rem 1.1rem;border-radius:7px;font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer;border:none}
-.btn-k{background:var(--k);color:#fff}.btn-a{background:rgba(245,200,66,.1);color:var(--a);border:1px solid rgba(245,200,66,.3)}
-
-.syl-footer{background:#0a0a0a;border-top:1px solid #222;padding:1.2rem 1.5rem;text-align:center;margin-top:3rem}
-.syl-footer-inner{max-width:900px;margin:0 auto}
-.syl-credit{font-size:12px;color:#888;line-height:1.6;margin-top:.4rem}
-.syl-credit a{color:#e8192c;text-decoration:none}
-.syl-credit a:hover{text-decoration:underline}
-
+:root{--k:#E8192C;--a:#F5C842;--bg:#050505;--bg2:#0d0d0d;--bg3:#111;--txt:#f0ede8;--mu:#777;--bd:#1e1e1e}
+html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+nav{height:52px;background:rgba(5,5,5,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);
+  position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem}
+.logo{font-size:1rem;font-weight:800;color:var(--a);text-decoration:none}.logo span{color:var(--k)}
+.nl a{color:var(--mu);text-decoration:none;padding:.3rem .6rem;border-radius:5px;font-size:.8rem}
+.nl a:hover,.nl a.on{color:var(--a)}
+.hero{padding:2.5rem 1.5rem 1.5rem;text-align:center;background:linear-gradient(180deg,rgba(232,25,44,.06),transparent)}
+.hero h1{font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:800;margin-bottom:.4rem}
+.hero p{color:var(--mu);font-size:.88rem;max-width:540px;margin:0 auto .8rem}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.2rem 4rem}
+/* Demo tabs */
+.dtabs{display:flex;gap:0;border-bottom:1px solid var(--bd);margin-bottom:1.2rem}
+.dtab{padding:.45rem 1.1rem;font-size:.82rem;cursor:pointer;color:var(--mu);
+  background:none;border:none;border-bottom:2px solid transparent;transition:all .12s}
+.dtab:hover{color:var(--a)}.dtab.on{color:var(--a);border-bottom-color:var(--k)}
+.dpanel{display:none}.dpanel.on{display:block}
+/* Admin mock */
+.mock-admin{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.mock-bar{background:#1a1a1a;padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--bd)}
+.mock-dot{width:11px;height:11px;border-radius:50%}
+.mock-url{background:#0d0d0d;border:1px solid var(--bd);border-radius:4px;padding:.2rem .7rem;
+  font-size:.73rem;color:var(--mu);flex:1;font-family:monospace}
+.mock-body{display:grid;grid-template-columns:180px 1fr;min-height:380px}
+@media(max-width:550px){.mock-body{grid-template-columns:1fr}}
+.mock-sidebar{background:#0d0d0d;border-right:1px solid var(--bd);padding:.7rem 0}
+.mock-sidebar a{display:block;padding:.42rem .9rem;color:var(--mu);text-decoration:none;font-size:.78rem;
+  border-left:2px solid transparent;transition:all .12s}
+.mock-sidebar a:hover{color:var(--a);background:rgba(245,200,66,.05)}
+.mock-sidebar a.on{color:var(--a);border-left-color:var(--k);background:rgba(232,25,44,.06)}
+.mock-main{padding:1rem}
+.mock-main h3{font-size:.88rem;color:var(--a);margin-bottom:.7rem}
+.page-item{background:var(--bg3);border:1px solid var(--bd);border-radius:7px;padding:.6rem .9rem;
+  margin-bottom:.5rem;display:flex;align-items:center;justify-content:space-between}
+.page-item .name{font-size:.82rem;font-weight:600}
+.page-item .meta{font-size:.7rem;color:var(--mu);margin-top:.1rem}
+.pi-btns{display:flex;gap:.3rem}
+.pi-btn{padding:.2rem .55rem;border-radius:4px;font-size:.7rem;font-weight:600;cursor:pointer;border:none}
+.pi-edit{background:#1a3a5c;color:#58a6ff}
+.pi-del{background:#3d1a1a;color:#ff7b72}
+.mock-editor{background:var(--bg3);border:1px solid var(--bd);border-radius:7px;padding:.7rem;
+  font-family:monospace;font-size:.78rem;color:#ccc;min-height:120px;width:100%;resize:vertical;outline:none}
+.mock-editor:focus{border-color:var(--k)}
+.btn{padding:.35rem .9rem;border-radius:6px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;transition:all .2s}
+.btn-k{background:var(--k);color:#fff}.btn-k:hover{opacity:.85}
+.btn-g{background:#238636;color:#fff}.btn-g:hover{opacity:.85}
+.btn-bd{background:var(--bg3);color:var(--txt);border:1px solid var(--bd)}
+/* API Demo */
+.api-demo{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:1.2rem}
+.api-row{display:flex;gap:.5rem;margin-bottom:.7rem;flex-wrap:wrap}
+.api-inp{background:var(--bg3);border:1px solid var(--bd);color:var(--txt);
+  padding:.4rem .7rem;border-radius:6px;font-size:.8rem;flex:1;min-width:140px;outline:none;font-family:monospace}
+.api-inp:focus{border-color:var(--k)}
+.api-out{background:var(--bg3);border:1px solid var(--bd);border-radius:7px;padding:.7rem;
+  font-family:monospace;font-size:.75rem;min-height:80px;white-space:pre-wrap;color:#ccc}
+/* CTA */
+.cta-row{display:flex;gap:.6rem;margin-top:1.5rem;justify-content:center;flex-wrap:wrap}
+/* Footer */
+footer{text-align:center;padding:1.5rem;color:#666;font-size:.75rem;border-top:1px solid var(--bd);margin-top:2rem}
+footer a{color:var(--k);text-decoration:none}
 </style>
 </head>
 <body>
+
 <nav>
   <a class="logo" href="/">SYL<span>CMS</span></a>
-  <a href="/">Ana Sayfa</a>
-  <a href="/install/">Kurulum</a>
-  <a href="/demo/" style="color:var(--a)">Demo</a>
-  <a href="/api/">API</a>
-  <a href="/admin/">Admin</a>
+  <div class="nl">
+    <a href="/">Ana Sayfa</a>
+    <a href="/install/">Kurulum</a>
+    <a href="/demo/" class="on">Demo</a>
+    <a href="/api/">API</a>
+    <a href="/admin/">Admin</a>
+  </div>
 </nav>
-<div class="wrap">
-  <h1>🎮 Canlı Demo</h1>
-  <p class="sub">SYL CMS'i tarayıcıda test edin — kurulum gerekmez</p>
 
-  <div class="demo-frame">
-    <div class="demo-bar">
-      <div class="demo-dot" style="background:#ff5f56"></div>
-      <div class="demo-dot" style="background:#ffbd2e"></div>
-      <div class="demo-dot" style="background:#27c93f"></div>
-      <div class="demo-url">sylcms.github.io/admin/</div>
+<div class="hero">
+  <h1>SYL CMS Demo</h1>
+  <p>Admin panelini, API sistemini ve deploy akisini aninda deneyin — kurulum gerekmez.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="dtabs">
+    <button class="dtab on" onclick="showDTab('admin',this)">Admin Panel Ornegi</button>
+    <button class="dtab" onclick="showDTab('api',this)">Canli API Test</button>
+    <button class="dtab" onclick="showDTab('deploy',this)">Deploy Simalasyonu</button>
+  </div>
+
+  <!-- ADMİN MOCK -->
+  <div class="dpanel on" id="dtab-admin">
+    <div class="mock-admin">
+      <div class="mock-bar">
+        <div class="mock-dot" style="background:#ff5f56"></div>
+        <div class="mock-dot" style="background:#ffbd2e"></div>
+        <div class="mock-dot" style="background:#27c93f"></div>
+        <div class="mock-url">sylcms.github.io/admin/</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-sidebar">
+          <a href="#" class="on" onclick="showSection('pages',this)">Sayfalar</a>
+          <a href="#" onclick="showSection('posts',this)">Yazilar</a>
+          <a href="#" onclick="showSection('editor',this)">Yeni Icerik</a>
+          <a href="#" onclick="showSection('settings',this)">Ayarlar</a>
+        </div>
+        <div class="mock-main">
+          <!-- Sayfalar -->
+          <div id="sec-pages">
+            <h3>Sayfalar</h3>
+            <div class="page-item">
+              <div><div class="name">Ana Sayfa</div><div class="meta">_content/pages/index.md</div></div>
+              <div class="pi-btns">
+                <button class="pi-btn pi-edit" onclick="showSection('editor',null)">Duzenle</button>
+                <button class="pi-btn pi-del">Sil</button>
+              </div>
+            </div>
+            <div class="page-item">
+              <div><div class="name">Hakkimizda</div><div class="meta">_content/pages/hakkimizda.md</div></div>
+              <div class="pi-btns">
+                <button class="pi-btn pi-edit" onclick="showSection('editor',null)">Duzenle</button>
+                <button class="pi-btn pi-del">Sil</button>
+              </div>
+            </div>
+            <div class="page-item">
+              <div><div class="name">Iletisim</div><div class="meta">_content/pages/iletisim.md</div></div>
+              <div class="pi-btns">
+                <button class="pi-btn pi-edit" onclick="showSection('editor',null)">Duzenle</button>
+                <button class="pi-btn pi-del">Sil</button>
+              </div>
+            </div>
+            <div style="margin-top:.7rem">
+              <button class="btn btn-k btn" onclick="showSection('editor',null)">+ Yeni Sayfa</button>
+            </div>
+          </div>
+          <!-- Yazilar -->
+          <div id="sec-posts" style="display:none">
+            <h3>Yazilar</h3>
+            <p style="color:var(--mu);font-size:.82rem">Henuz yazi yok. Yeni yazi olusturun.</p>
+            <div style="margin-top:.7rem">
+              <button class="btn btn-k" onclick="showSection('editor',null)">+ Yeni Yazi</button>
+            </div>
+          </div>
+          <!-- Editor -->
+          <div id="sec-editor" style="display:none">
+            <h3>Icerik Duzenle</h3>
+            <input style="width:100%;background:var(--bg3);border:1px solid var(--bd);color:var(--txt);padding:.45rem .8rem;border-radius:6px;font-size:.9rem;font-weight:600;outline:none;margin-bottom:.6rem" placeholder="Sayfa basligi..." value="Hakkimizda">
+            <textarea class="mock-editor"># Hakkimizda
+
+Bu sayfa SYL CMS ile olusturulmustur.
+
+## Misyonumuz
+
+GitHub deposu uzerinde calisan, sunucu gerektirmeyen CMS sistemi.</textarea>
+            <div style="display:flex;gap:.5rem;margin-top:.6rem">
+              <button class="btn btn-g">Kaydet</button>
+              <button class="btn btn-bd" onclick="showSection('pages',null)">Iptal</button>
+            </div>
+          </div>
+          <!-- Ayarlar -->
+          <div id="sec-settings" style="display:none">
+            <h3>Site Ayarlari</h3>
+            <div style="display:flex;flex-direction:column;gap:.6rem;max-width:340px">
+              <input style="background:var(--bg3);border:1px solid var(--bd);color:var(--txt);padding:.45rem .8rem;border-radius:6px;font-size:.84rem;outline:none" value="SYL CMS Demo" placeholder="Site adi">
+              <input style="background:var(--bg3);border:1px solid var(--bd);color:var(--txt);padding:.45rem .8rem;border-radius:6px;font-size:.84rem;outline:none" value="GitHub tabanli CMS ornegi" placeholder="Aciklama">
+              <select style="background:var(--bg3);border:1px solid var(--bd);color:var(--txt);padding:.45rem .8rem;border-radius:6px;font-size:.84rem;outline:none">
+                <option>Turkce</option><option>English</option><option>Deutsch</option>
+              </select>
+              <button class="btn btn-g" style="width:fit-content">Kaydet</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="demo-content">
-      <h2>Admin Panel Demo</h2>
-      <p>Demo için test hesabı bilgileri:</p>
-      <p><strong style="color:var(--a)">Repo:</strong> sylcms/sylcms.github.io</p>
-      <p><strong style="color:var(--a)">Token:</strong> Kendi GitHub token'ınızı kullanın (salt okunur yeterli)</p>
-      <p style="margin-top:.8rem;font-size:.8rem">Admin paneli doğrudan GitHub API üzerinden çalışır. Token'ınız yerel olarak saklanır, hiçbir sunucuya gönderilmez.</p>
-      <div class="demo-btns">
-        <a class="btn btn-k" href="/admin/">Admin Paneli Aç</a>
-        <a class="btn btn-a" href="https://github.com/sylcms/sylcms.github.io" target="_blank" rel="noopener">GitHub'ta İncele</a>
+    <p style="text-align:center;color:var(--mu);font-size:.75rem;margin-top:.7rem">
+      Bu bir simulasyondur. Gercek admin: <a href="/admin/" style="color:var(--a)">/admin/</a>
+    </p>
+  </div>
+
+  <!-- API TEST -->
+  <div class="dpanel" id="dtab-api">
+    <div class="api-demo">
+      <h3 style="color:var(--a);font-size:.9rem;margin-bottom:.8rem">Canli API Test</h3>
+      <div class="api-row">
+        <select class="api-inp" id="api-type" style="max-width:200px">
+          <option value="config">Config JSON</option>
+          <option value="pages">Sayfa Listesi</option>
+          <option value="posts">Yazi Listesi</option>
+        </select>
+        <input class="api-inp" id="api-repo" value="sylcms/sylcms.github.io" placeholder="user/repo">
+        <button class="btn btn-k" onclick="runApi()">Cek</button>
+      </div>
+      <div style="font-family:monospace;font-size:.73rem;color:var(--mu);margin-bottom:.5rem" id="api-url">
+        URL: https://raw.githubusercontent.com/sylcms/sylcms.github.io/main/_content/config.json
+      </div>
+      <pre class="api-out" id="api-out">Veri cekmek icin "Cek" butonuna tiklayin...</pre>
+    </div>
+  </div>
+
+  <!-- DEPLOY SIM -->
+  <div class="dpanel" id="dtab-deploy">
+    <div class="api-demo">
+      <h3 style="color:var(--a);font-size:.9rem;margin-bottom:.8rem">Deploy Simulasyonu</h3>
+      <p style="color:var(--mu);font-size:.82rem;margin-bottom:1rem">Asagidaki adimlar gercek deploy surecini simule eder. Gercek kurulum icin <a href="/install/" style="color:var(--a)">Kurulum</a> sayfasina gidin.</p>
+      <div id="deploy-steps">
+        <div class="deploy-step" id="dstep-1">
+          <div style="display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--bd)">
+            <div id="di-1" style="width:22px;height:22px;border-radius:50%;background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0">1</div>
+            <div><div style="font-size:.84rem">Token dogrulama</div><div style="font-size:.73rem;color:var(--mu)">GitHub Personal Access Token gecerliligi kontrol ediliyor</div></div>
+          </div>
+        </div>
+        <div class="deploy-step" id="dstep-2">
+          <div style="display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--bd)">
+            <div id="di-2" style="width:22px;height:22px;border-radius:50%;background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0">2</div>
+            <div><div style="font-size:.84rem">Depo fork edildi</div><div style="font-size:.73rem;color:var(--mu)">sylcms/sylcms.github.io → USER/benim-sitem</div></div>
+          </div>
+        </div>
+        <div class="deploy-step" id="dstep-3">
+          <div style="display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--bd)">
+            <div id="di-3" style="width:22px;height:22px;border-radius:50%;background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0">3</div>
+            <div><div style="font-size:.84rem">Ayarlar yapildi</div><div style="font-size:.73rem;color:var(--mu)">_content/config.json guncellendi</div></div>
+          </div>
+        </div>
+        <div class="deploy-step" id="dstep-4">
+          <div style="display:flex;align-items:center;gap:.7rem;padding:.6rem 0">
+            <div id="di-4" style="width:22px;height:22px;border-radius:50%;background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0">4</div>
+            <div><div style="font-size:.84rem">GitHub Pages aktif</div><div style="font-size:.73rem;color:var(--mu)">user.github.io/benim-sitem canli</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;display:flex;gap:.5rem">
+        <button class="btn btn-k" onclick="simulateDeploy()">Simulasyonu Baslat</button>
+        <button class="btn btn-bd" onclick="resetDeploy()">Sifirla</button>
+      </div>
+      <div id="deploy-result" style="display:none;margin-top:.8rem;background:#1a4731;border:1px solid #238636;border-radius:8px;padding:.8rem;text-align:center">
+        <div style="color:#3fb950;font-weight:700;margin-bottom:.3rem">Kurulum Tamamlandi!</div>
+        <div style="font-family:monospace;font-size:.8rem;color:#a5d6ff">https://user.github.io/benim-sitem/</div>
       </div>
     </div>
   </div>
-</div>
-<footer class="syl-footer">
-  <div class="syl-footer-inner">
-    <div id="footerLangLinks"></div>
-    <p class="syl-credit" id="footerCredit">Built with <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. Developer: <strong>Mustafa Soylu</strong></p>
+
+  <div class="cta-row">
+    <a class="btn btn-k" href="/install/">Gercek Kuruluma Gec</a>
+    <a class="btn btn-bd" href="/admin/">Admin Paneli Ac</a>
+    <a class="btn btn-bd" href="https://github.com/sylcms/sylcms.github.io" target="_blank" rel="noopener">GitHub'ta Incele</a>
   </div>
+
+</div>
+
+<footer>
+  <p>Built with <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a> &mdash; Developer: <strong><a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">Mustafa Soylu</a></strong></p>
 </footer>
+
+<script>
+function showDTab(id, btn) {
+  document.querySelectorAll('.dpanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.dtab').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('dtab-' + id).classList.add('on');
+  if (btn) btn.classList.add('on');
+}
+
+function showSection(id, btn) {
+  ['pages','posts','editor','settings'].forEach(function(s){
+    var el = document.getElementById('sec-' + s);
+    if (el) el.style.display = 'none';
+  });
+  var target = document.getElementById('sec-' + id);
+  if (target) target.style.display = 'block';
+  if (btn) {
+    document.querySelectorAll('.mock-sidebar a').forEach(function(a){ a.classList.remove('on'); });
+    btn.classList.add('on');
+  }
+}
+
+async function runApi() {
+  var type = document.getElementById('api-type').value;
+  var repo = document.getElementById('api-repo').value.trim() || 'sylcms/sylcms.github.io';
+  var out  = document.getElementById('api-out');
+  var urlEl = document.getElementById('api-url');
+  var url, r, data;
+  out.textContent = 'Yukleniyor...';
+  try {
+    if (type === 'config') {
+      url = 'https://raw.githubusercontent.com/' + repo + '/main/_content/config.json';
+      urlEl.textContent = 'URL: ' + url;
+      r = await fetch(url); data = await r.json();
+      out.textContent = JSON.stringify(data, null, 2);
+    } else {
+      var folder = type === 'pages' ? 'pages' : 'posts';
+      url = 'https://api.github.com/repos/' + repo + '/contents/_content/' + folder;
+      urlEl.textContent = 'URL: ' + url;
+      r = await fetch(url); data = await r.json();
+      if (Array.isArray(data)) out.textContent = data.map(function(f){ return '- ' + f.name; }).join('\n');
+      else out.textContent = JSON.stringify(data, null, 2);
+    }
+  } catch(e) { out.textContent = 'Hata: ' + e.message; }
+}
+
+function setDStep(n, state) {
+  var el = document.getElementById('di-' + n);
+  if (!el) return;
+  if (state === 'ok') {
+    el.style.background = '#1a4731'; el.style.color = '#3fb950'; el.textContent = '✓';
+  } else if (state === 'run') {
+    el.style.background = '#1a3a5c'; el.style.color = '#58a6ff'; el.textContent = '↻';
+  }
+}
+
+async function simulateDeploy() {
+  for (var i = 1; i <= 4; i++) {
+    setDStep(i, 'run');
+    await new Promise(function(r){ setTimeout(r, 700); });
+    setDStep(i, 'ok');
+    await new Promise(function(r){ setTimeout(r, 200); });
+  }
+  document.getElementById('deploy-result').style.display = 'block';
+}
+
+function resetDeploy() {
+  for (var i = 1; i <= 4; i++) {
+    var el = document.getElementById('di-' + i);
+    if (el) { el.style.background = '#1e1e1e'; el.style.color = ''; el.textContent = String(i); }
+  }
+  document.getElementById('deploy-result').style.display = 'none';
+}
+</script>
 </body></html>
