@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYL CMS API Dokumantasyon | GitHub CMS API</title>
+<meta name="description" content="SYL CMS REST API dokumantasyonu. JavaScript, Python, PHP, Go, curl ornekleri.">
+<meta name="keywords" content="syl cms api,github cms api,headless cms api,markdown api,javascript cms api,python cms api">
+<link rel="canonical" href="https://sylcms.github.io/api/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:#E8192C;--a:#F5C842;--bg:#050505;--bg2:#0d0d0d;--bg3:#111;
+  --txt:#f0ede8;--mu:#777;--bd:#1e1e1e;--green:#3fb950;--blue:#58a6ff;--purple:#d2a8ff}
+html,body{background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+nav{height:52px;background:rgba(5,5,5,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:300;
+  display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem}
+.logo{font-size:1rem;font-weight:800;color:var(--a);text-decoration:none}
+.logo span{color:var(--k)}
+.nl a{color:var(--mu);text-decoration:none;padding:.3rem .6rem;border-radius:5px;font-size:.8rem}
+.nl a:hover,.nl a.on{color:var(--a)}
+.hero{padding:2.5rem 1.5rem 1.5rem;text-align:center}
+.hero h1{font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:800;margin-bottom:.4rem}
+.hero p{color:var(--mu);font-size:.88rem;max-width:540px;margin:0 auto}
+.wrap{max-width:920px;margin:0 auto;padding:0 1.2rem 4rem;display:grid;
+  grid-template-columns:190px 1fr;gap:2rem}
+@media(max-width:650px){.wrap{grid-template-columns:1fr}.sidebar{display:none}}
+.sidebar{padding-top:.5rem}
+.sidebar-sec{font-size:.67rem;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--mu);padding:.5rem 0 .3rem;margin-top:.8rem}
+.sidebar a{display:block;padding:.32rem .6rem;color:var(--mu);text-decoration:none;
+  border-radius:5px;font-size:.78rem;transition:all .12s}
+.sidebar a:hover,.sidebar a.on{color:var(--a);background:rgba(245,200,66,.07)}
+.content{padding-top:.5rem}
+.section{margin-bottom:2.5rem}
+.section h2{font-size:1.05rem;color:var(--a);margin-bottom:.6rem;
+  border-bottom:1px solid var(--bd);padding-bottom:.4rem}
+.section h3{font-size:.88rem;color:var(--txt);margin:.9rem 0 .4rem;font-weight:600}
+.ep{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:.9rem 1rem;margin-bottom:.7rem}
+.ep-line{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.method{padding:.15rem .5rem;border-radius:4px;font-size:.7rem;font-weight:700;
+  font-family:monospace;background:#1a4731;color:var(--green);border:1px solid #238636;white-space:nowrap}
+.ep-url{font-family:monospace;font-size:.79rem;color:var(--a);word-break:break-all}
+.ep-desc{color:var(--mu);font-size:.78rem;margin-top:.35rem}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.tab{padding:.38rem .85rem;font-size:.77rem;cursor:pointer;color:var(--mu);
+  background:none;border:none;border-bottom:2px solid transparent;transition:all .12s}
+.tab:hover{color:var(--a)}.tab.on{color:var(--a);border-bottom-color:var(--k)}
+.code-panel{display:none;background:var(--bg3);border:1px solid var(--bd);
+  border-top:none;border-radius:0 0 8px 8px;padding:.9rem 1rem;position:relative}
+.code-panel.on{display:block}
+pre{font-family:"Fira Code","Cascadia Code",monospace;font-size:.75rem;
+  color:#ccc;white-space:pre;overflow-x:auto;line-height:1.55}
+.copy-btn{position:absolute;top:.5rem;right:.5rem;background:#1e1e1e;
+  border:1px solid var(--bd);color:var(--mu);padding:.18rem .55rem;
+  border-radius:4px;font-size:.67rem;cursor:pointer}
+.copy-btn:hover{color:var(--a);border-color:var(--a)}
+.kw{color:#ff7b72}.fn{color:var(--purple)}.st{color:#a5d6ff}
+.cm{color:#8b949e;font-style:italic}.nm{color:var(--a)}.tp{color:#79c0ff}
+.rtable{width:100%;border-collapse:collapse;font-size:.8rem;margin:.5rem 0}
+.rtable th{background:rgba(232,25,44,.1);color:var(--a);padding:.45rem .7rem;text-align:left;font-size:.73rem}
+.rtable td{padding:.42rem .7rem;border-bottom:1px solid var(--bd);color:var(--mu);vertical-align:top}
+.rtable td:first-child{font-family:monospace;color:var(--a)}
+.rtable td:nth-child(2){color:var(--blue)}
+.demo-box{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:1rem}
+.demo-row{display:flex;gap:.5rem;margin-bottom:.6rem;flex-wrap:wrap}
+.demo-select,.demo-inp{background:var(--bg3);border:1px solid var(--bd);color:var(--txt);
+  padding:.4rem .7rem;border-radius:6px;font-size:.8rem;flex:1;min-width:120px;outline:none}
+.demo-btn{padding:.4rem .9rem;background:var(--k);color:#fff;border:none;
+  border-radius:6px;font-size:.8rem;cursor:pointer;font-weight:600}
+.demo-out{background:var(--bg3);border:1px solid var(--bd);border-radius:7px;
+  padding:.7rem;font-family:monospace;font-size:.75rem;min-height:60px;
+  white-space:pre-wrap;color:#ccc;max-height:250px;overflow-y:auto}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">SYL<span>CMS</span></a>
+  <div class="nl">
+    <a href="/">Ana Sayfa</a>
+    <a href="/install/">Kurulum</a>
+    <a href="/demo/">Demo</a>
+    <a href="/api/" class="on">API</a>
+    <a href="/admin/">Admin</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>API Dokumantasyon</h1>
+  <p>Iceriklerinize REST API uzerinden erisin. JS, Python, PHP, Go, curl ornekleri dahil.</p>
+</div>
+
+<div class="wrap">
+
+<nav class="sidebar">
+  <div class="sidebar-sec">Baslangic</div>
+  <a href="#overview" class="on">Genel Bakis</a>
+  <a href="#auth">Kimlik Dogrulama</a>
+  <div class="sidebar-sec">Endpointler</div>
+  <a href="#endpoints">Icerik API</a>
+  <div class="sidebar-sec">Kod Ornekleri</div>
+  <a href="#js">JavaScript</a>
+  <a href="#python">Python</a>
+  <a href="#php">PHP</a>
+  <a href="#go">Go / Rust</a>
+  <a href="#curl">curl</a>
+  <div class="sidebar-sec">Araclar</div>
+  <a href="#demo">Canli Test</a>
+  <a href="#ai">AI Entegrasyonu</a>
+</nav>
+
+<div class="content">
+
+<div class="section" id="overview">
+<h2>Genel Bakis</h2>
+<p style="color:var(--mu);font-size:.84rem;margin-bottom:.8rem">SYL CMS, GitHub deposundaki <code style="color:var(--a);background:var(--bg3);padding:.1rem .3rem;border-radius:3px">_content/</code> klasorunu API olarak sunar.</p>
+<div class="ep">
+  <div class="ep-line">
+    <span class="method">BASE URL</span>
+    <span class="ep-url">https://raw.githubusercontent.com/{USER}/{REPO}/main/_content/</span>
+  </div>
+  <div class="ep-desc">Sunucu gerektirmez — GitHub raw dosya endpointi.</div>
+</div>
+<table class="rtable">
+<tr><th>Alan</th><th>Deger</th><th>Aciklama</th></tr>
+<tr><td>Protokol</td><td>HTTPS</td><td>GitHub raw dosya endpointi</td></tr>
+<tr><td>Format</td><td>JSON / Markdown</td><td>Config JSON, icerikler Markdown</td></tr>
+<tr><td>Auth</td><td>Opsiyonel</td><td>Public repolar icin token gerekmez</td></tr>
+<tr><td>Rate Limit</td><td>60/saat · 5000/saat (auth)</td><td>GitHub API limitleri</td></tr>
+</table>
+</div>
+
+<div class="section" id="auth">
+<h2>Kimlik Dogrulama</h2>
+<div class="tabs"><button class="tab on" onclick="switchTab('auth','header',this)">Header</button><button class="tab" onclick="switchTab('auth','cdn',this)">jsDelivr CDN</button></div>
+<div class="code-panel on" id="auth-header"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>fetch('https://raw.githubusercontent.com/USER/REPO/main/_content/config.json', {
+  headers: {
+    'Authorization': 'token YOUR_TOKEN',
+    'Accept': 'application/vnd.github.v3.raw'
+  }
+});</pre></div>
+<div class="code-panel" id="auth-cdn"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre># jsDelivr CDN (daha hizli, cache'li)
+https://cdn.jsdelivr.net/gh/USER/REPO@main/_content/config.json</pre></div>
+</div>
+
+<div class="section" id="endpoints">
+<h2>Icerik API Endpointleri</h2>
+<div class="ep"><div class="ep-line"><span class="method">GET</span><span class="ep-url">https://raw.githubusercontent.com/{USER}/{REPO}/main/_content/config.json</span></div><div class="ep-desc">Site konfigurasyonu (site adi, dil, tema).</div></div>
+<div class="ep"><div class="ep-line"><span class="method">GET</span><span class="ep-url">https://raw.githubusercontent.com/{USER}/{REPO}/main/_content/pages/{slug}.md</span></div><div class="ep-desc">Belirli bir sayfa icerigini Markdown olarak dondurur.</div></div>
+<div class="ep"><div class="ep-line"><span class="method">GET</span><span class="ep-url">https://api.github.com/repos/{USER}/{REPO}/contents/_content/posts</span></div><div class="ep-desc">Tum yazilarin listesi JSON olarak.</div></div>
+</div>
+
+<div class="section" id="js">
+<h2>JavaScript / TypeScript</h2>
+<div class="tabs"><button class="tab on" onclick="switchTab('js','fetch',this)">Fetch</button><button class="tab" onclick="switchTab('js','react',this)">React Hook</button><button class="tab" onclick="switchTab('js','next',this)">Next.js</button></div>
+<div class="code-panel on" id="js-fetch"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>const BASE = 'https://raw.githubusercontent.com/USER/REPO/main/_content';
+
+// Config al
+const config = await fetch(`${BASE}/config.json`).then(r => r.json());
+
+// Sayfa icerigi
+const page = await fetch(`${BASE}/pages/hakkimizda.md`).then(r => r.text());
+
+// Yazi listesi
+const posts = await fetch(
+  'https://api.github.com/repos/USER/REPO/contents/_content/posts'
+).then(r => r.json());
+</pre></div>
+<div class="code-panel" id="js-react"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>import { useState, useEffect } from 'react';
+
+export function useCmsContent(path) {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    const url = `https://raw.githubusercontent.com/USER/REPO/main/_content/${path}`;
+    fetch(url)
+      .then(r => path.endsWith('.json') ? r.json() : r.text())
+      .then(setData);
+  }, [path]);
+
+  return data;
+}
+
+// Kullanim:
+const config = useCmsContent('config.json');
+const page   = useCmsContent('pages/hakkimizda.md');
+</pre></div>
+<div class="code-panel" id="js-next"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>// app/page.tsx (Next.js 13+)
+const BASE = 'https://raw.githubusercontent.com/USER/REPO/main/_content';
+
+export default async function Page() {
+  const config = await fetch(`${BASE}/config.json`, {
+    next: { revalidate: 3600 }
+  }).then(r => r.json());
+
+  return <h1>{config.site_name}</h1>;
+}
+</pre></div>
+</div>
+
+<div class="section" id="python">
+<h2>Python</h2>
+<div class="tabs"><button class="tab on" onclick="switchTab('py','req',this)">requests</button><button class="tab" onclick="switchTab('py','httpx',this)">httpx (async)</button></div>
+<div class="code-panel on" id="py-req"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>import requests
+
+BASE = 'https://raw.githubusercontent.com/USER/REPO/main/_content'
+
+config = requests.get(f'{BASE}/config.json').json()
+print(config['site_name'])
+
+page = requests.get(f'{BASE}/pages/hakkimizda.md').text
+
+posts = requests.get(
+  'https://api.github.com/repos/USER/REPO/contents/_content/posts',
+  headers={'Authorization': 'token TOKEN'}
+).json()
+</pre></div>
+<div class="code-panel" id="py-httpx"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>import asyncio, httpx
+
+BASE = 'https://raw.githubusercontent.com/USER/REPO/main/_content'
+
+async def get(path):
+    async with httpx.AsyncClient() as c:
+        r = await c.get(f'{BASE}/{path}')
+        return r.json() if path.endswith('.json') else r.text
+
+asyncio.run(get('config.json'))
+</pre></div>
+</div>
+
+<div class="section" id="php">
+<h2>PHP</h2>
+<div class="tabs"><button class="tab on" onclick="switchTab('php','basic',this)">Temel</button><button class="tab" onclick="switchTab('php','laravel',this)">Laravel</button></div>
+<div class="code-panel on" id="php-basic"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre><?php
+define('CMS_BASE', 'https://raw.githubusercontent.com/USER/REPO/main/_content');
+
+function cmsGet(string $path): mixed {
+    $body = file_get_contents(CMS_BASE . '/' . $path);
+    return str_ends_with($path, '.json') ? json_decode($body, true) : $body;
+}
+
+$config = cmsGet('config.json');
+echo $config['site_name'];
+</pre></div>
+<div class="code-panel" id="php-laravel"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>use Illuminate\Support\Facades\{Http, Cache};
+
+class CmsService {
+    const BASE = 'https://raw.githubusercontent.com/USER/REPO/main/_content';
+
+    public function get(string $path): mixed {
+        return Cache::remember('cms.'.$path, 3600,
+            fn() => Http::get(self::BASE.'/'.$path)->json()
+        );
+    }
+}
+</pre></div>
+</div>
+
+<div class="section" id="go">
+<h2>Go &amp; Rust</h2>
+<div class="tabs"><button class="tab on" onclick="switchTab('gors','go',this)">Go</button><button class="tab" onclick="switchTab('gors','rust',this)">Rust</button></div>
+<div class="code-panel on" id="gors-go"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>package main
+
+import ("encoding/json"; "fmt"; "net/http"; "io")
+
+const BASE = "https://raw.githubusercontent.com/USER/REPO/main/_content"
+
+func getConfig() (map[string]any, error) {
+    res, _ := http.Get(BASE + "/config.json")
+    defer res.Body.Close()
+    body, _ := io.ReadAll(res.Body)
+    var cfg map[string]any
+    json.Unmarshal(body, &cfg)
+    return cfg, nil
+}
+
+func main() {
+    cfg, _ := getConfig()
+    fmt.Println(cfg["site_name"])
+}
+</pre></div>
+<div class="code-panel" id="gors-rust"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre>// Cargo.toml: reqwest = {features=["json"]}, tokio, serde_json
+use serde_json::Value;
+
+#[tokio::main]
+async fn main() {
+    let url = "https://raw.githubusercontent.com/USER/REPO/main/_content/config.json";
+    let cfg: Value = reqwest::get(url).await.unwrap().json().await.unwrap();
+    println!("{:?}", cfg["site_name"]);
+}
+</pre></div>
+</div>
+
+<div class="section" id="curl">
+<h2>curl / wget</h2>
+<div class="code-panel on" style="display:block;border-radius:8px;border:1px solid var(--bd)"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre># Config al
+curl https://raw.githubusercontent.com/USER/REPO/main/_content/config.json | jq .
+
+# Sayfa icerigi
+curl https://raw.githubusercontent.com/USER/REPO/main/_content/pages/hakkimizda.md
+
+# Yazi listesi
+curl -H "Authorization: token TOKEN" \
+  https://api.github.com/repos/USER/REPO/contents/_content/posts | jq .[].name
+
+# jsDelivr CDN (daha hizli)
+curl https://cdn.jsdelivr.net/gh/USER/REPO@main/_content/config.json
+</pre></div>
+</div>
+
+<div class="section" id="demo">
+<h2>Canli API Test</h2>
+<div class="demo-box">
+  <div class="demo-row">
+    <select class="demo-select" id="demo-type">
+      <option value="config">Config JSON</option>
+      <option value="pages">Sayfa Listesi</option>
+      <option value="posts">Yazi Listesi</option>
+    </select>
+    <input class="demo-inp" id="demo-repo" placeholder="user/repo" value="sylcms/sylcms.github.io">
+    <button class="demo-btn" onclick="runDemo()">Test Et</button>
+  </div>
+  <pre class="demo-out" id="demo-out">Test Et butonuna tiklayin...</pre>
+</div>
+</div>
+
+<div class="section" id="ai">
+<h2>Yapay Zeka / LLM Entegrasyonu</h2>
+<div class="code-panel on" style="display:block;border-radius:8px;border:1px solid var(--bd)"><button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+<pre># LangChain Tool ornegi
+from langchain.tools import tool
+import requests
+
+CMS_BASE = 'https://raw.githubusercontent.com/sylcms/sylcms.github.io/main/_content'
+
+@tool
+def get_cms_config() -> dict:
+    """SYL CMS site konfigurasyonunu dondurur."""
+    return requests.get(f'{CMS_BASE}/config.json').json()
+
+@tool
+def get_page_content(slug: str) -> str:
+    """Belirli bir sayfanin Markdown icerigini dondurur."""
+    return requests.get(f'{CMS_BASE}/pages/{slug}.md').text
+</pre></div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /wrap -->
+
+<footer style="text-align:center;padding:1.5rem;color:#666;font-size:.75rem;border-top:1px solid #1e1e1e;margin-top:3rem">
+  <p>Built with <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" style="color:#E8192C">SYL Ecosystem</a> &mdash; Developer: <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" style="color:#E8192C"><strong>Mustafa Soylu</strong></a></p>
+</footer>
+
+<script>
+
+function switchTab(group, id, btn) {
+  document.querySelectorAll('[id^="' + group + '-"]').forEach(function(el){ el.classList.remove('on'); });
+  var target = document.getElementById(group + '-' + id);
+  if (target) target.classList.add('on');
+  if (btn) {
+    var tabs = btn.closest('.tabs');
+    if (tabs) tabs.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+  }
+}
+
+function copyCode(btn) {
+  var pre = btn.nextElementSibling;
+  if (!pre) return;
+  navigator.clipboard.writeText(pre.textContent || pre.innerText).then(function() {
+    btn.textContent = 'Kopyalandi!';
+    setTimeout(function(){ btn.textContent = 'Kopyala'; }, 1500);
+  });
+}
+
+async function runDemo() {
+  var type = document.getElementById('demo-type').value;
+  var repo = document.getElementById('demo-repo').value.trim() || 'sylcms/sylcms.github.io';
+  var out  = document.getElementById('demo-out');
+  out.textContent = 'Yukleniyor...';
+  try {
+    var url, r, data;
+    if (type === 'config') {
+      url = 'https://raw.githubusercontent.com/' + repo + '/main/_content/config.json';
+      r = await fetch(url); data = await r.json();
+      out.textContent = JSON.stringify(data, null, 2);
+    } else {
+      var folder = type === 'pages' ? 'pages' : 'posts';
+      url = 'https://api.github.com/repos/' + repo + '/contents/_content/' + folder;
+      r = await fetch(url); data = await r.json();
+      if (Array.isArray(data)) out.textContent = data.map(function(f){ return f.name; }).join('\n');
+      else out.textContent = JSON.stringify(data, null, 2);
+    }
+  } catch(e) {
+    out.textContent = 'Hata: ' + e.message;
+  }
+}
+</script>
+</body>
+</html>
