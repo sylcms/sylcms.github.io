@@ -223,122 +223,52 @@ nav{position:sticky;top:0;z-index:300;background:rgba(5,5,5,.95);backdrop-filter
 </footer>
 
 <script>
+var SYL_I18N={
+tr:{nav_home:"Ana Sayfa",nav_install:"Kurulum",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",hero_tag:"GitHub Tabanlı CMS",hero_title:"Tek Tıkla GitHub'ta <span class=\"hl\">Canlı Site</span>",hero_sub:"GitHub repo'nuz = veri tabanınız. Markdown ile içerik, JSON ile ayarlar.",btn_install:"Hemen Kur",btn_demo:"Demo'yu Gör",btn_docs:"Dökümantasyon",feat1_title:"GitHub Tabanlı",feat1_desc:"Deponuz hem kod hem veritabanı.",feat2_title:"Modüler",feat2_desc:"İhtiyacınız olan modülleri etkinleştirin.",feat3_title:"Admin Panel",feat3_desc:"Tarayıcıdan içerik oluşturun.",feat4_title:"Çoklu Dil",feat4_desc:"TR, EN, AR, DE, FR yerleşik destek.",feat5_title:"Tek Tıkla Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages.",feat6_title:"Yapay Zeka Hazır",feat6_desc:"AI asistanlarla içerik üretimine hazır.",install_title:"Kurulum",demo_title:"Canlı Demo"},en:{nav_home:"Home",nav_install:"Install",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",hero_tag:"GitHub-Native CMS",hero_title:"Live Site on GitHub in <span class=\"hl\">One Click</span>",hero_sub:"Your GitHub repo = your database. Markdown for content, JSON for config.",btn_install:"Get Started",btn_demo:"View Demo",btn_docs:"Documentation",feat1_title:"GitHub Native",feat1_desc:"Repo is both code and database.",feat2_title:"Modular",feat2_desc:"Enable only needed modules.",feat3_title:"Admin Panel",feat3_desc:"Manage content from your browser.",feat4_title:"Multi-language",feat4_desc:"Built-in TR, EN, AR, DE, FR.",feat5_title:"One-Click Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages.",feat6_title:"AI Ready",feat6_desc:"API ready for AI content generation.",install_title:"Installation",demo_title:"Live Demo"},ar:{nav_home:"الرئيسية",nav_install:"التثبيت",nav_demo:"تجريبي",nav_api:"API",nav_admin:"لوحة التحكم",hero_tag:"نظام إدارة محتوى",hero_title:"موقع مباشر <span class=\"hl\">بنقرة واحدة</span>",hero_sub:"مستودعك على GitHub هو قاعدة بياناتك.",btn_install:"ابدأ",btn_demo:"تجريبي",btn_docs:"التوثيق",feat1_title:"GitHub",feat1_desc:"مستودعك = كود + قاعدة بيانات.",feat2_title:"نمطي",feat2_desc:"فعّل الوحدات اللازمة فقط.",feat3_title:"لوحة تحكم",feat3_desc:"أنشئ المحتوى من متصفحك.",feat4_title:"متعدد اللغات",feat4_desc:"TR, EN, AR, DE, FR.",feat5_title:"نشر بنقرة",feat5_desc:"Vercel, Netlify, GitHub Pages.",feat6_title:"ذكاء اصطناعي",feat6_desc:"API جاهزة للذكاء الاصطناعي.",install_title:"التثبيت",demo_title:"تجريبي"},de:{nav_home:"Startseite",nav_install:"Installation",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",hero_tag:"GitHub-natives CMS",hero_title:"Live-Website in <span class=\"hl\">einem Klick</span>",hero_sub:"Ihr Repository ist Ihre Datenbank. Markdown für Inhalte, JSON für Config.",btn_install:"Starten",btn_demo:"Demo",btn_docs:"Dokumentation",feat1_title:"GitHub-nativ",feat1_desc:"Repository = Code + Datenbank.",feat2_title:"Modular",feat2_desc:"Nur benötigte Module aktivieren.",feat3_title:"Admin-Panel",feat3_desc:"Inhalte im Browser erstellen.",feat4_title:"Mehrsprachig",feat4_desc:"TR, EN, AR, DE, FR Support.",feat5_title:"Ein-Klick-Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages.",feat6_title:"KI-bereit",feat6_desc:"API für KI-Inhaltserstellung.",install_title:"Installation",demo_title:"Live-Demo"},fr:{nav_home:"Accueil",nav_install:"Installation",nav_demo:"Démo",nav_api:"API",nav_admin:"Admin",hero_tag:"CMS natif GitHub",hero_title:"Site en direct en <span class=\"hl\">un clic</span>",hero_sub:"Votre dépôt GitHub est votre base de données.",btn_install:"Commencer",btn_demo:"Démo",btn_docs:"Documentation",feat1_title:"Natif GitHub",feat1_desc:"Dépôt = code + base de données.",feat2_title:"Modulaire",feat2_desc:"Activez les modules nécessaires.",feat3_title:"Panneau admin",feat3_desc:"Créez du contenu dans le navigateur.",feat4_title:"Multilingue",feat4_desc:"Support TR, EN, AR, DE, FR.",feat5_title:"Déploiement",feat5_desc:"Vercel, Netlify, GitHub Pages.",feat6_title:"IA prête",feat6_desc:"API pour génération IA.",install_title:"Installation",demo_title:"Démo"}};
 
-var SYL_I18N = {
-  tr: {
-    nav_home:"Ana Sayfa",nav_install:"Kurulum",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",
-    hero_tag:"GitHub Tabanlı CMS",
-    hero_title:"Tek Tıkla GitHub'ta <span class=\"hl\">Canlı Site</span>",
-    hero_sub:"GitHub repo'nuz = veri tabanınız. Markdown ile içerik, JSON ile ayarlar.",
-    btn_install:"Hemen Kur",btn_demo:"Demo'yu Gör",btn_docs:"Dökümantasyon",
-    feat1_title:"GitHub Tabanlı",feat1_desc:"Deponuz hem kod hem de veritabanı. Ek sunucu gerekmez.",
-    feat2_title:"Modüler",feat2_desc:"Sadece ihtiyacınız olan modülleri etkinleştirin. Hafif, hızlı.",
-    feat3_title:"Admin Panel",feat3_desc:"Tarayıcıdan içerik oluşturun, düzenleyin, yayınlayın.",
-    feat4_title:"Çoklu Dil",feat4_desc:"TR, EN, AR, DE, FR yerleşik destek.",
-    feat5_title:"Tek Tıkla Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages anında.",
-    feat6_title:"Yapay Zeka Hazır",feat6_desc:"AI asistanlarla içerik üretimine hazır API.",
-    install_title:"Kurulum",demo_title:"Canlı Demo"
-  },
-  en: {
-    nav_home:"Home",nav_install:"Install",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",
-    hero_tag:"GitHub-Native CMS",
-    hero_title:"Live Site on GitHub in <span class=\"hl\">One Click</span>",
-    hero_sub:"Your GitHub repo = your database. Markdown for content, JSON for config.",
-    btn_install:"Get Started",btn_demo:"View Demo",btn_docs:"Documentation",
-    feat1_title:"GitHub Native",feat1_desc:"Your repo is both code and database. No extra server needed.",
-    feat2_title:"Modular",feat2_desc:"Enable only the modules you need. Lightweight and fast.",
-    feat3_title:"Admin Panel",feat3_desc:"Create, edit and publish content from your browser.",
-    feat4_title:"Multi-language",feat4_desc:"Built-in TR, EN, AR, DE, FR support.",
-    feat5_title:"One-Click Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages instantly.",
-    feat6_title:"AI Ready",feat6_desc:"API ready for AI assistant content generation.",
-    install_title:"Installation",demo_title:"Live Demo"
-  },
-  ar: {
-    nav_home:"الرئيسية",nav_install:"التثبيت",nav_demo:"تجريبي",nav_api:"API",nav_admin:"لوحة التحكم",
-    hero_tag:"نظام إدارة محتوى على GitHub",
-    hero_title:"موقع مباشر على GitHub <span class=\"hl\">بنقرة واحدة</span>",
-    hero_sub:"مستودعك على GitHub هو قاعدة بياناتك. محتوى بـMarkdown، إعدادات بـJSON.",
-    btn_install:"ابدأ الآن",btn_demo:"عرض تجريبي",btn_docs:"التوثيق",
-    feat1_title:"مبني على GitHub",feat1_desc:"مستودعك هو كود وقاعدة بيانات في آنٍ واحد.",
-    feat2_title:"نمطي",feat2_desc:"فعّل الوحدات التي تحتاجها فقط.",
-    feat3_title:"لوحة تحكم",feat3_desc:"أنشئ وعدّل وانشر المحتوى من متصفحك.",
-    feat4_title:"متعدد اللغات",feat4_desc:"دعم مدمج للغات TR, EN, AR, DE, FR.",
-    feat5_title:"نشر بنقرة واحدة",feat5_desc:"Vercel, Netlify, GitHub Pages فورًا.",
-    feat6_title:"جاهز للذكاء الاصطناعي",feat6_desc:"API جاهزة لتوليد المحتوى.",
-    install_title:"التثبيت",demo_title:"العرض التجريبي"
-  },
-  de: {
-    nav_home:"Startseite",nav_install:"Installation",nav_demo:"Demo",nav_api:"API",nav_admin:"Admin",
-    hero_tag:"GitHub-natives CMS",
-    hero_title:"Live-Website auf GitHub mit <span class=\"hl\">einem Klick</span>",
-    hero_sub:"Ihr GitHub-Repository ist Ihre Datenbank. Markdown für Inhalte, JSON für Konfiguration.",
-    btn_install:"Jetzt starten",btn_demo:"Demo ansehen",btn_docs:"Dokumentation",
-    feat1_title:"GitHub-nativ",feat1_desc:"Ihr Repository ist gleichzeitig Code und Datenbank.",
-    feat2_title:"Modular",feat2_desc:"Aktivieren Sie nur die Module, die Sie benötigen.",
-    feat3_title:"Admin-Panel",feat3_desc:"Erstellen und bearbeiten Sie Inhalte im Browser.",
-    feat4_title:"Mehrsprachig",feat4_desc:"Eingebaute Unterstützung für TR, EN, AR, DE, FR.",
-    feat5_title:"Ein-Klick-Deploy",feat5_desc:"Vercel, Netlify, GitHub Pages sofort.",
-    feat6_title:"KI-bereit",feat6_desc:"API bereit für KI-gestützte Inhaltserstellung.",
-    install_title:"Installation",demo_title:"Live-Demo"
-  },
-  fr: {
-    nav_home:"Accueil",nav_install:"Installation",nav_demo:"Démo",nav_api:"API",nav_admin:"Admin",
-    hero_tag:"CMS natif GitHub",
-    hero_title:"Site en direct sur GitHub en <span class=\"hl\">un clic</span>",
-    hero_sub:"Votre dépôt GitHub est votre base de données. Markdown pour le contenu, JSON pour la config.",
-    btn_install:"Commencer",btn_demo:"Voir la démo",btn_docs:"Documentation",
-    feat1_title:"Natif GitHub",feat1_desc:"Votre dépôt est à la fois code et base de données.",
-    feat2_title:"Modulaire",feat2_desc:"Activez uniquement les modules dont vous avez besoin.",
-    feat3_title:"Panneau admin",feat3_desc:"Créez et publiez du contenu depuis votre navigateur.",
-    feat4_title:"Multilingue",feat4_desc:"Support intégré TR, EN, AR, DE, FR.",
-    feat5_title:"Déploiement en un clic",feat5_desc:"Vercel, Netlify, GitHub Pages instantanément.",
-    feat6_title:"Prêt pour l'IA",feat6_desc:"API prête pour la génération de contenu par IA.",
-    install_title:"Installation",demo_title:"Démo en direct"
-  }
-};
+var _lang=localStorage.getItem("syl_lang")||"tr";
+if(!SYL_I18N[_lang])_lang="tr";
 
-var _lang = localStorage.getItem('syl_lang') || 'tr';
-if(!SYL_I18N[_lang]) _lang='tr';
-
-function t(key){ return (SYL_I18N[_lang]||SYL_I18N.en)[key] || key; }
+function t(k){return(SYL_I18N[_lang]||SYL_I18N.tr)[k]||k;}
 
 function setLang(l){
-  localStorage.setItem('syl_lang', l);
-  location.reload();
+  localStorage.setItem("syl_lang",l);
+  _lang=l;
+  applyI18n();
+  var sel=document.querySelector(".lang-sel");
+  if(sel)sel.value=l;
 }
 
 function applyI18n(){
-  document.querySelectorAll('[data-i18n]').forEach(function(el){
-    var k=el.getAttribute('data-i18n');
-    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') el.placeholder=t(k);
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=t(k);
     else el.innerHTML=t(k);
   });
-  // Footer kredi
-  var fc=document.getElementById('footerCredit');
+  var fc=document.getElementById("footerCredit");
   if(fc){
     var credits={
       tr:'Bu proje <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ekosistemi</a> ile geliştirilmiştir. Geliştirici: <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener"><strong>Mustafa Soylu</strong></a>',
       en:'Built with <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. Developer: <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener"><strong>Mustafa Soylu</strong></a>',
-      ar:'تم البناء باستخدام <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. المطور: <strong>Mustafa Soylu</strong>',
+      ar:'تم البناء مع <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. المطور: <strong>Mustafa Soylu</strong>',
       de:'Erstellt mit <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. Entwickler: <strong>Mustafa Soylu</strong>',
       fr:'Construit avec <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">SYL Ecosystem</a>. Développeur: <strong>Mustafa Soylu</strong>'
     };
-    fc.innerHTML = credits[_lang]||credits['en'];
+    fc.innerHTML=credits[_lang]||credits.en;
   }
-  // Dil seçici
-  var ll=document.getElementById('footerLangLinks');
+  var ll=document.getElementById("footerLangLinks");
   if(ll){
-    ll.innerHTML = ['tr','en','ar','de','fr'].map(function(l){
-      return '<button onclick="setLang(''+l+'')" style="background:'+(l===_lang?'#e8192c':'#333')+';color:#fff;border:none;padding:.2rem .5rem;border-radius:4px;cursor:pointer;font-size:11px;margin:.1rem">'+(l==='tr'?'🇹🇷 TR':l==='en'?'🇬🇧 EN':l==='ar'?'🇸🇦 AR':l==='de'?'🇩🇪 DE':'🇫🇷 FR')+'</button>';
-    }).join(' ');
+    var names={tr:"🇹🇷 TR",en:"🇬🇧 EN",ar:"🇸🇦 AR",de:"🇩🇪 DE",fr:"🇫🇷 FR"};
+    ll.innerHTML=["tr","en","ar","de","fr"].map(function(l){
+      return '<button onclick="setLang(\''+ l +'\')" style="background:'+(l===_lang?"#E8192C":"#1a1a1a")+';color:#fff;border:1px solid #333;padding:.2rem .55rem;border-radius:4px;cursor:pointer;font-size:11px;margin:.1rem">'+names[l]+'</button>';
+    }).join(" ");
   }
 }
 
-document.addEventListener('DOMContentLoaded', function(){
+document.addEventListener("DOMContentLoaded",function(){
   applyI18n();
-  var sel=document.querySelector('.lang-sel');
-  if(sel) sel.value=_lang;
+  var sel=document.querySelector(".lang-sel");
+  if(sel)sel.value=_lang;
 });
-
 </script>
 </body></html>
